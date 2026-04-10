@@ -181,7 +181,7 @@ export default function HomePage() {
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <div className="flex-1 max-w-[220px] flex flex-col items-center gap-4 p-8 bg-white border border-[#EDE8E1]">
-              <Image src="/img/laptop_icon.png" alt="Community conflict managers" width={140} height={140} className="object-contain" />
+              <Image src="/img/laptop_icon.png" alt="Community conflict managers" width={140} height={140} className="object-contain" style={{ filter: "brightness(0) saturate(100%) invert(17%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(20%) contrast(50%)" }} />
               <p className="text-xs font-bold text-[#0F1F35] uppercase tracking-widest text-center leading-relaxed">
                 Trained Community Members as Conflict Managers
               </p>
@@ -191,7 +191,7 @@ export default function HomePage() {
               <div className="w-px h-8 bg-[#EDE8E1]" />
             </div>
             <div className="flex-1 max-w-[220px] flex flex-col items-center gap-4 p-8 bg-white border border-[#EDE8E1]">
-              <Image src="/img/handshake_icon.png" alt="Integration in society" width={140} height={140} className="object-contain" />
+              <Image src="/img/handshake_icon.png" alt="Integration in society" width={140} height={140} className="object-contain" style={{ filter: "brightness(0) saturate(100%) invert(17%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(20%) contrast(55%)" }} />
               <p className="text-xs font-bold text-[#0F1F35] uppercase tracking-widest text-center leading-relaxed">
                 Integration of Brāv Trainers in All Corners of Society
               </p>
