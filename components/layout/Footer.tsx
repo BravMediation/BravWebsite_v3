@@ -10,74 +10,99 @@ const socialLinks = [
 ];
 
 const pressLogos = [
-  { href: "http://time.com/money/4572115/wear-hijab-work-afraid-civil-rights/", src: "/img/logos/money.png", alt: "Money" },
-  { href: "http://huffingtonpost.com/entry/brāv-at-its-best_us_57888eb4e4b0e7c8734fc9a4", src: "/img/logos/huffingtonpost.png", alt: "HuffPost" },
+  { href: "http://time.com", src: "/img/logos/money.png", alt: "Money" },
+  { href: "http://huffingtonpost.com", src: "/img/logos/huffingtonpost.png", alt: "HuffPost" },
   { href: "http://time.com", src: "/img/logos/time.png", alt: "Time" },
-  { href: "https://goodmenproject.com/featured-content/a-brave-new-world-of-resolving-conflict-fiff/", src: "/img/logos/goodmen.png", alt: "Good Men Project" },
-  { href: "http://finance.yahoo.com/news/afraid-wear-hijab-130016074.html", src: "/img/logos/yahoo.png", alt: "Yahoo" },
-  { href: "https://www.forbes.com/sites/lisaroepe/2018/01/26/why-this-ericsson-executive-always-travels-with-her-amazon-echo-dot/", src: "/img/logos/forbes.png", alt: "Forbes" },
-  { href: "https://journal.thriveglobal.com/15-examples-of-how-charitable-giving-helped-a-business-succeed-8cc723e2c3c3", src: "/img/logos/Thrive-Global-logo.png", alt: "Thrive Global" },
+  { href: "https://goodmenproject.com", src: "/img/logos/goodmen.png", alt: "Good Men Project" },
+  { href: "http://finance.yahoo.com", src: "/img/logos/yahoo.png", alt: "Yahoo" },
+  { href: "https://www.forbes.com", src: "/img/logos/forbes.png", alt: "Forbes" },
+  { href: "https://journal.thriveglobal.com", src: "/img/logos/Thrive-Global-logo.png", alt: "Thrive Global" },
   { href: "https://www.fox.com", src: "/img/logos/Fox_logo.png", alt: "Fox" },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-[#1a1a2e] text-gray-300 pt-12 pb-6">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Column 1: Logo + social + phone */}
-          <div className="flex flex-col gap-4">
-            <Image src="/img/brav-logo.png" alt="Brāv" width={80} height={40} className="object-contain" />
+    <footer className="bg-[#1B2E4B] text-white">
+      {/* Top stripe */}
+      <div className="h-1 bg-[#2AADA0]" />
+
+      <div className="max-w-7xl mx-auto px-6 pt-14 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+          {/* Brand column */}
+          <div className="md:col-span-4 flex flex-col gap-5">
+            <Image src="/img/brav-logo.png" alt="Brāv" width={120} height={48} className="object-contain" />
+            <p className="text-sm text-white/50 leading-relaxed max-w-xs">
+              We create a technology paradox: often heralded for its speed, we use tech to help our users slow down, listen, think, and ultimately have successful conflict management.
+            </p>
             <div className="flex gap-3">
               {socialLinks.map((s) => (
-                <a key={s.alt} href={s.href} target="_blank" rel="noopener noreferrer">
-                  <Image src={s.src} alt={s.alt} width={20} height={20} className="opacity-80 hover:opacity-100 transition-opacity" />
+                <a key={s.alt} href={s.href} target="_blank" rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center hover:bg-[#2AADA0] transition-colors">
+                  <Image src={s.src} alt={s.alt} width={16} height={16} className="opacity-70 brightness-0 invert" />
                 </a>
               ))}
             </div>
-            <div className="text-sm">
-              <a href="tel:2345642728" className="hover:text-white">(234) 564-BRĀV</a>
-            </div>
-          </div>
-
-          {/* Column 2: Description + copyright */}
-          <div className="text-sm leading-relaxed">
-            <p className="mb-4">
-              We create a technology paradox: often heralded for its speed, we use tech to help our users slow down, listen, think, and ultimately have successful conflict management.
+            <p className="text-sm text-white/35">
+              <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a>
             </p>
-            <p className="text-gray-500 text-xs">Copyright &copy; {year} Brāv. All Rights Reserved.</p>
           </div>
 
-          {/* Column 3: Nav links */}
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <ul className="flex flex-col gap-2">
-              <li><Link href="/about" className="hover:text-white transition-colors">ABOUT</Link></li>
-              <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
-              <li><a href="http://www.gpmaa.com/brav-ones" className="hover:text-white transition-colors">BRĀV ONES</a></li>
-              <li><a href="https://streamlabs.com/bravbrav" target="_blank" rel="noopener noreferrer" className="font-bold hover:text-white transition-colors">DONATE</a></li>
+          {/* Spacer */}
+          <div className="hidden md:block md:col-span-2" />
+
+          {/* Nav columns */}
+          <div className="md:col-span-3">
+            <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Platform</p>
+            <ul className="flex flex-col gap-3">
+              {[
+                { label: "About", href: "/about" },
+                { label: "FAQ", href: "/faq" },
+                { label: "Brāv Ones", href: "http://www.gpmaa.com/brav-ones" },
+                { label: "Donate", href: "https://streamlabs.com/bravbrav" },
+              ].map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="text-sm text-white/50 hover:text-white transition-colors">{l.label}</a>
+                </li>
+              ))}
             </ul>
-            <ul className="flex flex-col gap-2">
-              <li><Link href="/session" className="hover:text-white transition-colors">SESSIONS</Link></li>
-              <li><Link href="/discussion" className="hover:text-white transition-colors">DISCUSSIONS</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">CONTACT</Link></li>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Services</p>
+            <ul className="flex flex-col gap-3">
+              {[
+                { label: "Sessions", href: "/session" },
+                { label: "Discussions", href: "/discussion" },
+                { label: "Store", href: "/store" },
+                { label: "Contact", href: "/contact" },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-sm text-white/50 hover:text-white transition-colors">{l.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         {/* Press logos */}
-        <div className="mt-10 border-t border-white/10 pt-6">
-          <p className="text-xs text-gray-500 mb-3">Featured in</p>
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-12 pt-8 border-t border-white/8">
+          <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-5">Featured In</p>
+          <div className="flex flex-wrap items-center gap-6">
             {pressLogos.map((p) => (
               <a key={p.alt} href={p.href} target="_blank" rel="noopener noreferrer">
-                <Image src={p.src} alt={p.alt} width={80} height={40} className="object-contain opacity-60 hover:opacity-100 transition-opacity" />
+                <Image src={p.src} alt={p.alt} width={72} height={28} className="object-contain opacity-30 hover:opacity-70 brightness-0 invert transition-opacity" />
               </a>
             ))}
           </div>
-          <p className="mt-4 text-xs text-gray-600">
-            Brāv is all inclusive regardless of social identity. Views of one does not necessarily suggest an endorsement by Brāv.
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-8 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p className="text-xs text-white/30">&copy; {year} Brāv. All Rights Reserved.</p>
+          <p className="text-xs text-white/20">
+            Brāv is all inclusive regardless of social identity. Views of one do not necessarily suggest an endorsement by Brāv.
           </p>
         </div>
       </div>

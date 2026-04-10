@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
+/* ─── Brāv Design System ─────────────────────────────────────────────────────
+   Deep Navy  #1B2E4B  — authority, trust (nav, footer, dark sections)
+   Calm Teal  #2AADA0  — action, resolution (CTAs, links, active states)
+   Warm Sand  #F6F2ED  — human warmth (page bg, cards, surfaces)
+──────────────────────────────────────────────────────────────────────────────*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brav-navy:       #1B2E4B;   /* primary dark — nav, footer, hero             */
+  --brav-navy-deep:  #0F1F35;   /* deeper dark — quote section, team bg         */
+  --brav-teal:       #2AADA0;   /* primary action — CTAs, links, tags           */
+  --brav-teal-dark:  #1D9E75;   /* teal hover / secondary accent                */
+  --brav-sand:       #F6F2ED;   /* warm page background                         */
+  --brav-sand-light: #F7FAFC;   /* cool light section background                */
+  --brav-sand-mid:   #EDE8E1;   /* borders, dividers, card edges                */
+  --brav-text:       #0F1F35;   /* body text                                    */
+  --brav-muted:      #64748B;   /* secondary / muted text                       */
+
+  --background: #F6F2ED;
+  --foreground: #0F1F35;
 }
 
 @theme inline {
+  --color-brav-navy:       var(--brav-navy);
+  --color-brav-navy-deep:  var(--brav-navy-deep);
+  --color-brav-teal:       var(--brav-teal);
+  --color-brav-teal-dark:  var(--brav-teal-dark);
+  --color-brav-sand:       var(--brav-sand);
+  --color-brav-sand-light: var(--brav-sand-light);
+  --color-brav-sand-mid:   var(--brav-sand-mid);
+  --color-brav-text:       var(--brav-text);
+  --color-brav-muted:      var(--brav-muted);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-raleway);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

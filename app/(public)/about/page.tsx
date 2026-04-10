@@ -88,19 +88,13 @@ const interns = [
 
 function PersonCard({ name, title, img }: { name: string; title: string; img: string }) {
   return (
-    <div className="flex flex-col items-center text-center gap-2">
-      <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-200 flex-shrink-0">
-        <Image
-          src={img}
-          alt={name}
-          width={96}
-          height={96}
-          className="w-full h-full object-cover grayscale"
-        />
+    <div className="flex flex-col items-center text-center gap-3">
+      <div className="w-24 h-24 rounded-full overflow-hidden ring-2 ring-[#2AADA0]/30 flex-shrink-0">
+        <Image src={img} alt={name} width={96} height={96} className="w-full h-full object-cover grayscale" />
       </div>
       <div>
         <p className="font-semibold text-sm text-white leading-tight">{name}</p>
-        <p className="text-xs text-gray-400">{title}</p>
+        <p className="text-xs text-white/45 mt-0.5">{title}</p>
       </div>
     </div>
   );
@@ -112,12 +106,13 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#1a1a2e] py-20 px-4">
+      <section className="bg-[#1B2E4B] py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#e8b86d] uppercase tracking-wide mb-4">
+          <span className="inline-block text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Our Mission</span>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
             We Create a Technology Paradox:
           </h1>
-          <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+          <p className="text-white/55 text-lg md:text-xl max-w-2xl leading-relaxed">
             Often heralded for its speed, we use tech to help our users{" "}
             <strong className="text-white">slow down, listen, think</strong>, and ultimately have
             successful conflict management.
@@ -126,10 +121,10 @@ export default function AboutPage() {
       </section>
 
       {/* Intro */}
-      <section className="bg-white py-16 px-4">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10">
-          <p className="text-gray-700 text-base leading-relaxed md:w-2/3">
-            <strong>Brāv</strong> trains anyone in conflict management strategy. These Brāv Ones in
+      <section className="bg-white py-16 px-6 border-b border-[#EDE8E1]">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+          <p className="text-[#0F1F35] text-base leading-relaxed md:w-2/3">
+            <strong className="text-[#2AADA0]">Brāv</strong> trains anyone in conflict management strategy. These Brāv Ones in
             turn help manage the conflicts of others through our face-to-face online chat platform,
             instant messaging and more! Conflict managers, who are unknown to any and all parties,
             called Brāv Ones, are ordinary people like you, trained through our virtual games to
@@ -138,43 +133,36 @@ export default function AboutPage() {
             and reach a consensual agreement which assists all parties&rsquo; needs.
           </p>
           <div className="md:w-1/3 flex justify-center">
-            <Image
-              src="/img/laptop_text_icon.png"
-              alt="Brāv platform"
-              width={240}
-              height={240}
-              className="object-contain"
-            />
+            <Image src="/img/laptop_text_icon.png" alt="Brāv platform" width={240} height={240} className="object-contain" />
           </div>
         </div>
       </section>
 
       {/* Leadership Team */}
-      <section className="bg-gray-50 py-16 px-4">
+      <section className="bg-[#F7FAFC] py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#1a1a2e] mb-10">
+          <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">Leadership</span>
+          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#0F1F35] mt-1 mb-10">
             Meet Our Team
           </h2>
 
-          {/* Founders */}
           <div className="flex flex-col gap-8 mb-10">
             {leadership.map((person) => (
-              <div key={person.name} className="flex flex-col md:flex-row gap-4">
+              <div key={person.name} className="flex flex-col md:flex-row gap-4 p-6 bg-white border border-[#EDE8E1]">
                 <div className="md:w-1/4">
-                  <h3 className="font-bold text-[#1a1a2e] leading-tight">{person.name}</h3>
-                  <p className="text-sm text-gray-500">{person.title}</p>
+                  <h3 className="font-bold text-[#0F1F35] leading-tight">{person.name}</h3>
+                  <p className="text-xs text-[#2AADA0] font-semibold uppercase tracking-wide mt-0.5">{person.title}</p>
                 </div>
-                <p className="md:w-3/4 text-gray-700 text-sm leading-relaxed">{person.bio}</p>
+                <p className="md:w-3/4 text-[#64748B] text-sm leading-relaxed">{person.bio}</p>
               </div>
             ))}
           </div>
 
-          {/* Senior team */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {seniorTeam.map((person) => (
-              <div key={person.name} className="text-center">
-                <h3 className="font-semibold text-[#1a1a2e] text-sm leading-tight">{person.name}</h3>
-                <p className="text-xs text-gray-500">{person.title}</p>
+              <div key={person.name} className="text-center p-4 bg-white border border-[#EDE8E1]">
+                <h3 className="font-semibold text-[#0F1F35] text-sm leading-tight">{person.name}</h3>
+                <p className="text-xs text-[#64748B] mt-0.5">{person.title}</p>
               </div>
             ))}
           </div>
@@ -182,9 +170,10 @@ export default function AboutPage() {
       </section>
 
       {/* Consultants & Ambassadors */}
-      <section className="bg-[#1a1a2e] py-16 px-4">
+      <section className="bg-[#1B2E4B] py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#e8b86d] mb-10">
+          <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">Extended Team</span>
+          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white mt-1 mb-10">
             Consultants &amp; Ambassadors
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
@@ -196,9 +185,10 @@ export default function AboutPage() {
       </section>
 
       {/* Team / Interns */}
-      <section className="bg-gray-950 py-16 px-4">
+      <section className="bg-[#0F1F35] py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#e8b86d] mb-10">
+          <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">Our People</span>
+          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white mt-1 mb-10">
             Our Team
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
