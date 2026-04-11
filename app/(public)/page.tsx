@@ -28,7 +28,7 @@ const features = [
       { label: "Training Game", text: "Virtual reality games where users navigate real conflict scenarios. Top scores earn certification and a spot in our matchmaking database." },
       { label: "Smart Matching", text: "Our database stores certified Brāv Ones and uses intelligent queries to match the right person to each unique conflict." },
     ],
-    cta: { label: "Become a Brāv One", href: "/bingo" },
+    cta: { label: "Become a Brāv One", href: "/brav-ones" },
   },
   {
     align: "right",
@@ -90,7 +90,7 @@ export default function HomePage() {
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
-                href="/bingo"
+                href="/brav-ones"
                 className="px-6 py-3 bg-[#2AADA0] text-white font-bold text-sm uppercase tracking-wider hover:bg-[#1D9E75] transition-colors"
               >
                 Become a Brāv One

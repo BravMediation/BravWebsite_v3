@@ -36,7 +36,7 @@ export default function Navbar() {
           {/* Desktop primary actions */}
           <div className="hidden md:flex items-center gap-2">
             <Link
-              href="/bingo"
+              href="/brav-ones"
               className="px-4 py-2 bg-[#2AADA0] text-white text-xs font-bold tracking-widest uppercase hover:bg-[#1D9E75] transition-colors"
             >
               Become a Brāv One
@@ -96,7 +96,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="md:hidden bg-[#0F1F35] border-t border-white/10 px-6 py-5 flex flex-col gap-4">
           {[...secondaryNav,
-            { label: "Become a Brāv One", href: "/bingo" },
+            { label: "Become a Brāv One", href: "/brav-ones" },
             { label: "Schedule a Session", href: "/session" },
           ].map((item) => (
             <Link
