@@ -28,18 +28,18 @@ const seniorTeam = [
 ];
 
 const consultants = [
-  { name: "Dr. Christopher Smithmyer, LLM", title: "Vice President of International Affairs", img: "/img/interns/Chris.jpg" },
-  { name: "Richard Prince", title: "Brāv Ambassador", img: "/img/interns/richardprince.jpg" },
-  { name: "Dr. Justin Wood", title: "Arbitration Head", img: "/img/interns/wood.jpg" },
-  { name: "Lorraine Segal", title: "Brāv Instructor", img: "/img/interns/lorraine.jpg" },
-  { name: "Dr. Debora Civello", title: "Ambassador, Europe", img: "/img/interns/debora.jpg" },
-  { name: "Melissa Bird", title: "Brāv Lift Lead", img: "/img/interns/melissa.jpg" },
-  { name: "Stanley Zamor", title: "Ambassador, Southern Region", img: "/img/interns/stanley.jpg" },
-  { name: "Adv. Jharna Jagtiani", title: "Ambassador, Eastern Region", img: "/img/interns/jharna.jpg" },
-  { name: "Arlene Kiefer", title: "Ambassador, South America", img: "/img/interns/arlene1.jpg" },
-  { name: "Gregory Rance", title: "Ambassador", img: "/img/interns/Rance.jpg" },
-  { name: "Anthony Matthews", title: "Ambassador", img: "/img/interns/Mathews.jpg" },
-  { name: "Gabrielle", title: "Ambassador", img: "/img/interns/gabrielle.jpg" },
+  { name: "Dr. Christopher Smithmyer, LLM", title: "Vice President of International Affairs", img: "/img/team/Chris.jpg" },
+  { name: "Richard Prince", title: "Brāv Ambassador", img: "/img/team/richardprince.jpg" },
+  { name: "Dr. Justin Wood", title: "Arbitration Head", img: "/img/team/wood.jpg" },
+  { name: "Lorraine Segal", title: "Brāv Instructor", img: "/img/team/lorraine.jpg" },
+  { name: "Dr. Debora Civello", title: "Ambassador, Europe", img: "/img/team/debora.jpg" },
+  { name: "Melissa Bird", title: "Brāv Lift Lead", img: "/img/team/melissa.jpg" },
+  { name: "Stanley Zamor", title: "Ambassador, Southern Region", img: "/img/team/stanley.jpg" },
+  { name: "Adv. Jharna Jagtiani", title: "Ambassador, Eastern Region", img: "/img/team/jharna.jpg" },
+  { name: "Arlene Kiefer", title: "Ambassador, South America", img: "/img/team/arlene1.jpg" },
+  { name: "Gregory Rance", title: "Ambassador", img: "/img/team/Rance.jpg" },
+  { name: "Anthony Matthews", title: "Ambassador", img: "/img/team/Mathews.jpg" },
+  { name: "Gabrielle", title: "Ambassador", img: "/img/team/gabrielle.jpg" },
 ];
 
 const interns = [
@@ -61,6 +61,7 @@ const interns = [
   { name: "Madhu", title: "Mask and Chat Developer", img: "/img/interns/madhu.jpg" },
   { name: "Aanchal", title: "Marketer", img: "/img/interns/aanchal.jpg" },
   { name: "Omkar", title: "Full Stack Developer", img: "/img/interns/omkardusane.jpg" },
+  { name: "Tejal", title: "Full Stack Developer", img: "/img/interns/tejal.png" },
   { name: "Jimmy", title: "Database Developer", img: "/img/interns/jimmy.jpg" },
   { name: "Hardika", title: "Software Developer", img: "/img/interns/Hardika.jpg" },
   { name: "Manjith", title: "Frontend Developer", img: "/img/interns/manjith.jpg" },
@@ -124,7 +125,7 @@ export default function AboutPage() {
       <section className="bg-white py-16 px-6 border-b border-[#EDE8E1]">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
           <p className="text-[#0F1F35] text-base leading-relaxed md:w-2/3">
-            <strong className="text-[#2AADA0]">Brāv</strong> trains anyone in conflict management strategy. These Brāv Ones in
+            <strong className="text-[#2AADA0]">Brāv </strong> trains anyone in conflict management strategy. These Brāv Ones in
             turn help manage the conflicts of others through our face-to-face online chat platform,
             instant messaging and more! Conflict managers, who are unknown to any and all parties,
             called Brāv Ones, are ordinary people like you, trained through our virtual games to

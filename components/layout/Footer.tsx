@@ -8,16 +8,22 @@ const socialLinks = [
   { href: "https://www.youtube.com/user/bravmove", src: "/img/youtube.png", alt: "YouTube" },
   { href: "https://www.instagram.com/bravmovement/", src: "/img/instagram.png", alt: "Instagram" },
 ];
-
 const pressLogos = [
-  { href: "http://time.com", src: "/img/logos/money.png", alt: "Money" },
-  { href: "http://huffingtonpost.com", src: "/img/logos/huffingtonpost.png", alt: "HuffPost" },
-  { href: "http://time.com", src: "/img/logos/time.png", alt: "Time" },
-  { href: "https://goodmenproject.com", src: "/img/logos/goodmen.png", alt: "Good Men Project" },
-  { href: "http://finance.yahoo.com", src: "/img/logos/yahoo.png", alt: "Yahoo" },
-  { href: "https://www.forbes.com", src: "/img/logos/forbes.png", alt: "Forbes" },
-  { href: "https://journal.thriveglobal.com", src: "/img/logos/Thrive-Global-logo.png", alt: "Thrive Global" },
-  { href: "https://www.fox.com", src: "/img/logos/Fox_logo.png", alt: "Fox" },
+  { src: "/img/logos/money.png", alt: "Money", href: "http://time.com/money/4572115/wear-hijab-work-afraid-civil-rights/" },
+  { src: "/img/logos/huffingtonpost.png", alt: "HuffPost", href: "http://huffingtonpost.com/entry/brāv-at-its-best_us_57888eb4e4b0e7c8734fc9a4" },
+  { src: "/img/logos/time.png", alt: "Time", href: "http://time.com" },
+  { src: "/img/logos/goodmen.png", alt: "Good Men Project", href: "https://goodmenproject.com/featured-content/a-brave-new-world-of-resolving-conflict-fiff/" },
+  { src: "/img/logos/yahoo1.png", alt: "Yahoo", href: "http://finance.yahoo.com/news/afraid-wear-hijab-130016074.html" },
+  { src: "/img/logos/forbes.png", alt: "Forbes", href: "https://www.forbes.com/sites/lisaroepe/2018/01/26/why-this-ericsson-executive-always-travels-with-her-amazon-echo-dot/#5096d8b0565e" },
+  { src: "/img/logos/thrive-global.png", alt: "Thrive Global", href: "https://journal.thriveglobal.com/15-examples-of-how-charitable-giving-helped-a-business-succeed-8cc723e2c3c3?gi=4a5a4bf140ab" },
+  { src: "/img/logos/hbr.png", alt: "Harvard Business Review", href: "https://hbr.org/2018/06/how-to-prove-yourself-after-a-promotion" },
+  { src: "/img/logos/fox_logo.png", alt: "Fox", href: "https://www.fox.com" },
+  { src: "/img/logos/us_news.png", alt: "US News", href: "https://www.usnews.com/education/best-graduate-schools/top-law-schools/articles/2018-04-30/how-to-identify-strong-dispute-resolution-law-programs" },
+  { src: "/img/logos/texus.gif", alt: "Texas Mediator Conference", href: "https://www.txmediator.org/conference/"},
+  // { src: "/img/logos/best-company.png", alt: "Best Company Expert Contributor", href: "https://bestcompany.com/online-legal-services" },
+  { src: "/img/logos/American college.png", alt: "American College", href: "http://www.acctm.org/pg27.cfm"},
+  // { src: "/img/logos/google.png", alt: "Google", href: "http://www.google.com"},
+  { src: "/img/logos/techForJustice.png", alt: "Tech for Justice", href: "https://www.techforjustice.org/"}
 ];
 
 export default function Footer() {
@@ -44,9 +50,10 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <p className="text-sm text-white/35">
-              <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a>
-            </p>
+            <div className="flex flex-col gap-1 text-sm text-white/35">
+              {/* <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a> */}
+              <a href="mailto:info@brav.org" className="hover:text-white transition-colors">info@brav.org</a>
+            </div>
           </div>
 
           {/* Spacer */}
@@ -92,7 +99,13 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-6">
             {pressLogos.map((p) => (
               <a key={p.alt} href={p.href} target="_blank" rel="noopener noreferrer">
-                <Image src={p.src} alt={p.alt} width={72} height={28} className="object-contain opacity-30 hover:opacity-70 brightness-0 invert transition-opacity" />
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={72}
+                  height={28}
+                  className={`object-contain opacity-40 hover:opacity-80 transition-opacity ${p.noInvert ? "" : "brightness-0 invert"}`}
+                />
               </a>
             ))}
           </div>
