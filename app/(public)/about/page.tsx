@@ -12,11 +12,13 @@ const leadership = [
     name: "Remi Alli, JD",
     title: "Premier",
     bio: "Remi is certified in Dispute Resolution through the Supreme Court of Ohio. Along with her J.D., she holds a Master's in Health Law. She is a double award winning techie, and three time award winning writer, with her most recent — a national legal writing award.",
+    linkedin: "https://www.linkedin.com/in/bocm/",
   },
   {
     name: "Alex Cougar, PhD",
     title: "CTO",
     bio: "Alex received a commendation from the President of the United States for his work in alternative medicine. Similarly, Alex is proud of his work at Brāv, since it provides an alternative management to mental health issues. Alex holds a PhD from Columbia University.",
+    linkedin: "https://www.linkedin.com/in/",
   },
 ];
 
@@ -87,6 +89,7 @@ const interns = [
 
 // ─── Components ──────────────────────────────────────────────────────────────
 
+// Consultant card
 function PersonCard({ name, title, img }: { name: string; title: string; img: string }) {
   return (
     <div className="flex flex-col items-center text-center gap-3">
@@ -96,6 +99,21 @@ function PersonCard({ name, title, img }: { name: string; title: string; img: st
       <div>
         <p className="font-semibold text-sm text-white leading-tight">{name}</p>
         <p className="text-xs text-white/45 mt-0.5">{title}</p>
+      </div>
+    </div>
+  );
+}
+
+// Compact pill for large team grid
+function TeamPill({ name, title, img }: { name: string; title: string; img: string }) {
+  return (
+    <div className="flex items-center gap-3 px-3 py-2 bg-white/5 border border-white/8 hover:bg-white/10 transition-colors">
+      <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-[#2AADA0]/40">
+        <Image src={img} alt={name} width={36} height={36} className="w-full h-full object-cover grayscale" />
+      </div>
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-white leading-tight truncate">{name}</p>
+        <p className="text-[10px] text-white/40 truncate">{title}</p>
       </div>
     </div>
   );
@@ -153,6 +171,12 @@ export default function AboutPage() {
                 <div className="md:w-1/4">
                   <h3 className="font-bold text-[#0F1F35] leading-tight">{person.name}</h3>
                   <p className="text-xs text-[#2AADA0] font-semibold uppercase tracking-wide mt-0.5">{person.title}</p>
+                  {person.linkedin && (
+                    <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2 text-xs text-[#64748B] hover:text-[#2AADA0] transition-colors">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                      LinkedIn
+                    </a>
+                  )}
                 </div>
                 <p className="md:w-3/4 text-[#64748B] text-sm leading-relaxed">{person.bio}</p>
               </div>
@@ -192,9 +216,9 @@ export default function AboutPage() {
           <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white mt-1 mb-10">
             Our Team
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
             {interns.map((person) => (
-              <PersonCard key={person.name + person.title} {...person} />
+              <TeamPill key={person.name + person.title} {...person} />
             ))}
           </div>
         </div>
