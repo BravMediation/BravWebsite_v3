@@ -31,9 +31,9 @@ export default function BlogFilter() {
   ];
 
   return (
-    <section className="bg-white border-b border-[#EDE8E1] px-6 py-5 sticky top-[6rem] z-10">
+    <section className="bg-white border-b border-brav-sand-mid px-6 py-5 sticky top-[6rem] z-10">
       <div className="max-w-5xl mx-auto flex items-center gap-3 flex-wrap">
-        <span className="text-[#64748B] text-xs font-bold uppercase tracking-widest mr-2">Filter:</span>
+        <span className="text-brav-muted text-xs font-bold uppercase tracking-widest mr-2">Filter:</span>
         {options.map(({ key, label }) => {
           const isActive = active === key;
           return (
@@ -42,8 +42,8 @@ export default function BlogFilter() {
               onClick={() => select(key)}
               className={`px-3 py-1.5 text-xs font-bold uppercase tracking-widest border transition-colors ${
                 isActive
-                  ? "bg-[#1B2E4B] text-white border-[#1B2E4B]"
-                  : "text-[#64748B] border-[#EDE8E1] hover:border-[#1B2E4B] hover:text-[#1B2E4B]"
+                  ? "bg-brav-navy text-white border-brav-navy"
+                  : "text-brav-muted border-brav-sand-mid hover:border-brav-navy hover:text-brav-navy"
               }`}
             >
               {label}

@@ -85,24 +85,24 @@ export default function SessionPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#1B2E4B] py-20 px-6 relative overflow-hidden">
+      <section className="bg-brav-navy py-20 px-6 relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(#2AADA0 1px, transparent 1px), linear-gradient(90deg, #2AADA0 1px, transparent 1px)",
+              "linear-gradient(var(--brav-teal) 1px, transparent 1px), linear-gradient(90deg, var(--brav-teal) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
-        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-[#2AADA0]/8 blur-[100px] pointer-events-none" />
+        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-brav-teal/8 blur-[100px] pointer-events-none" />
 
         <div className="relative max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
           <div className="flex flex-col gap-5 md:w-3/5">
-            <span className="inline-block text-[#2AADA0] text-xs font-bold tracking-widest uppercase">
+            <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase">
               Book a Session
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-white uppercase tracking-wide leading-tight">
-              Match with a <span className="text-[#2AADA0]">Brāv One</span>
+              Match with a <span className="text-brav-teal">Brāv One</span>
             </h1>
             <p className="text-white/55 text-lg leading-relaxed">
               Get guided to{" "}
@@ -111,7 +111,7 @@ export default function SessionPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/login"
-                className="px-6 py-3 bg-[#2AADA0] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1D9E75] transition-colors"
+                className="px-6 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
               >
                 Schedule a Session
               </Link>
@@ -136,26 +136,26 @@ export default function SessionPage() {
       </section>
 
       {/* Video */}
-      <section className="bg-[#0F1F35]">
-        <div className="border-y border-[#2AADA0]/20">
+      <section className="bg-brav-navy-deep">
+        <div className="border-y border-brav-teal/20">
           <YouTubePlayer videoId="7KXM1TbuBqc" />
         </div>
       </section>
 
       {/* Three Pillars */}
-      <section className="bg-[#F7FAFC] py-16 px-6 border-b border-[#EDE8E1]">
+      <section className="bg-brav-sand-light py-16 px-6 border-b border-brav-sand-mid">
         <div className="max-w-5xl mx-auto">
-          <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">Why Brāv</span>
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#0F1F35] mt-1 mb-10">
+          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Why Brāv</span>
+          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-brav-text mt-1 mb-10">
             How It Works
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pillars.map((p, i) => (
-              <div key={i} className="flex flex-col gap-4 p-6 bg-white border border-[#EDE8E1]">
-                <div className="w-10 h-10 flex items-center justify-center bg-[#2AADA0]/10 text-[#2AADA0]">
+              <div key={i} className="flex flex-col gap-4 p-6 bg-white border border-brav-sand-mid">
+                <div className="w-10 h-10 flex items-center justify-center bg-brav-teal/10 text-brav-teal">
                   {p.icon}
                 </div>
-                <p className="text-[#0F1F35] text-base leading-relaxed">{p.text}</p>
+                <p className="text-brav-text text-base leading-relaxed">{p.text}</p>
               </div>
             ))}
           </div>
@@ -163,59 +163,55 @@ export default function SessionPage() {
       </section>
 
       {/* Session Types */}
-      <section className="bg-[#F6F2ED] py-16 px-6">
+      <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">Session Types</span>
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-[#0F1F35] mt-1 mb-10">
+          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Session Types</span>
+          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-brav-text mt-1 mb-10">
             Choose Your Plan
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {sessionTypes.map((s) => (
-              <div
-                key={s.label}
-                className="flex flex-col border border-[#EDE8E1] bg-white"
-              >
+              <div key={s.label} className="flex flex-col border border-brav-sand-mid bg-white">
                 <div className="p-7 flex flex-col gap-4 flex-1">
                   <div className="h-[140px]">
-                    <span className="text-[#2AADA0] text-[10px] font-bold uppercase tracking-widest">{s.tag}</span>
-                    <h3 className="text-xl font-extrabold text-[#0F1F35] uppercase tracking-wide mt-0.5">
+                    <span className="text-brav-teal text-[10px] font-bold uppercase tracking-widest">{s.tag}</span>
+                    <h3 className="text-xl font-extrabold text-brav-text uppercase tracking-wide mt-0.5">
                       {s.label}
                     </h3>
-                    <p className="text-[#64748B] text-base mt-1 leading-snug">{s.description}</p>
+                    <p className="text-brav-muted text-base mt-1 leading-snug">{s.description}</p>
                   </div>
                   <div>
-                    <p className="text-5xl font-extrabold text-[#0F1F35]">{s.price}</p>
-                    <p className="text-xs text-[#64748B] mt-1">{s.billingAnnual}</p>
-                    <p className="text-xs text-[#64748B]">{s.billingMonthly}</p>
+                    <p className="text-5xl font-extrabold text-brav-text">{s.price}</p>
+                    <p className="text-xs text-brav-muted mt-1">{s.billingAnnual}</p>
+                    <p className="text-xs text-brav-muted">{s.billingMonthly}</p>
                   </div>
 
-                  <div className="h-px bg-[#EDE8E1]" />
+                  <div className="h-px bg-brav-sand-mid" />
 
                   <ul className="flex flex-col gap-2.5 flex-1">
                     {s.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5">
-                        <span className="text-[#2AADA0] mt-0.5 flex-shrink-0">
+                        <span className="text-brav-teal mt-0.5 flex-shrink-0">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
                         </span>
-                        <span className="text-[#0F1F35] text-sm leading-relaxed">{f}</span>
+                        <span className="text-brav-text text-sm leading-relaxed">{f}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* CTA buttons */}
                   {s.personal ? (
                     <div className="flex gap-3 mt-2">
                       <Link
                         href="/login"
-                        className="flex-1 text-center px-4 py-2.5 border border-[#EDE8E1] text-[#0F1F35] text-xs font-bold uppercase tracking-widest hover:border-[#2AADA0] hover:text-[#2AADA0] transition-colors"
+                        className="flex-1 text-center px-4 py-2.5 border border-brav-sand-mid text-brav-text text-xs font-bold uppercase tracking-widest hover:border-brav-teal hover:text-brav-teal transition-colors"
                       >
                         Free Trial
                       </Link>
                       <Link
                         href="/login"
-                        className="flex-1 text-center px-4 py-2.5 bg-[#2AADA0] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1D9E75] transition-colors"
+                        className="flex-1 text-center px-4 py-2.5 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
                       >
                         Buy It
                       </Link>
@@ -223,7 +219,7 @@ export default function SessionPage() {
                   ) : (
                     <Link
                       href="/contact"
-                      className="block text-center px-5 py-2.5 bg-[#1B2E4B] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#0F1F35] transition-colors mt-2"
+                      className="block text-center px-5 py-2.5 bg-brav-navy text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-navy-deep transition-colors mt-2"
                     >
                       Learn More
                     </Link>
@@ -236,10 +232,10 @@ export default function SessionPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#0F1F35] py-16 px-6">
+      <section className="bg-brav-navy-deep py-16 px-6">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-2">Ready to Resolve?</p>
+            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-2">Ready to Resolve?</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Not sure which session type is right?
             </h2>
@@ -249,7 +245,7 @@ export default function SessionPage() {
           </div>
           <Link
             href="/contact"
-            className="flex-shrink-0 px-8 py-3 bg-[#2AADA0] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1D9E75] transition-colors"
+            className="flex-shrink-0 px-8 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
           >
             Contact Us
           </Link>

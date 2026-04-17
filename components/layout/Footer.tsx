@@ -29,9 +29,9 @@ const pressLogos = [
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#1B2E4B] text-white">
+    <footer className="bg-brav-navy text-white">
       {/* Top stripe */}
-      <div className="h-1 bg-[#2AADA0]" />
+      <div className="h-1 bg-brav-teal" />
 
       <div className="max-w-7xl mx-auto px-6 pt-14 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -45,7 +45,7 @@ export default function Footer() {
             <div className="flex gap-3">
               {socialLinks.map((s) => (
                 <a key={s.alt} href={s.href} target="_blank" rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center hover:bg-[#2AADA0] transition-colors">
+                  className="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center hover:bg-brav-teal transition-colors">
                   <Image src={s.src} alt={s.alt} width={16} height={16} className="opacity-70 brightness-0 invert" />
                 </a>
               ))}
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Nav columns */}
           <div className="md:col-span-3">
-            <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Platform</p>
+            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Platform</p>
             <ul className="flex flex-col gap-3">
               {[
                 { label: "About", href: "/about" },
@@ -77,7 +77,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Services</p>
+            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Services</p>
             <ul className="flex flex-col gap-3">
               {[
                 { label: "Sessions", href: "/session" },

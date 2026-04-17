@@ -19,7 +19,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#1B2E4B]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-brav-navy">
       {/* ── Primary row ─────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
@@ -37,7 +37,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2">
             <Link
               href="/brav-ones"
-              className="px-4 py-2 bg-[#2AADA0] text-white text-xs font-bold tracking-widest uppercase hover:bg-[#1D9E75] transition-colors"
+              className="px-4 py-2 bg-brav-teal text-white text-xs font-bold tracking-widest uppercase hover:bg-brav-teal-dark transition-colors"
             >
               Become a Brāv One
             </Link>
@@ -94,7 +94,7 @@ export default function Navbar() {
 
       {/* ── Mobile menu ─────────────────────────────────────────── */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#0F1F35] border-t border-white/10 px-6 py-5 flex flex-col gap-4">
+        <div className="md:hidden bg-brav-navy-deep border-t border-white/10 px-6 py-5 flex flex-col gap-4">
           {[...secondaryNav,
             { label: "Become a Brāv One", href: "/brav-ones" },
             { label: "Schedule a Session", href: "/session" },
@@ -102,7 +102,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-white/75 text-sm font-semibold tracking-wide hover:text-[#2AADA0] transition-colors"
+              className="text-white/75 text-sm font-semibold tracking-wide hover:text-brav-teal transition-colors"
               onClick={() => setMobileOpen(false)}
             >
               {item.label}

@@ -126,9 +126,9 @@ export default function FaqPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#1B2E4B] py-20 px-6">
+      <section className="bg-brav-navy py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <span className="inline-block text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-4">Support</span>
+          <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Support</span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
             Frequently Asked Questions
           </h1>
@@ -139,7 +139,7 @@ export default function FaqPage() {
       </section>
 
       {/* FAQ Accordion */}
-      <section className="bg-[#F6F2ED] py-16 px-6">
+      <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-3xl mx-auto flex flex-col gap-10">
           {categories.map((cat) => (
             <FaqAccordion key={cat.id} heading={cat.heading} items={cat.items} />
