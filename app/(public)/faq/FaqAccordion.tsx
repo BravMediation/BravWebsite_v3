@@ -30,7 +30,7 @@ export default function FaqAccordion({ heading, items }: Props) {
               onClick={() => setOpen(open === i ? null : i)}
               aria-expanded={open === i}
             >
-              <span className="text-sm font-semibold text-[#0F1F35] leading-snug">{item.q}</span>
+              <span className="text-base font-semibold text-[#0F1F35] leading-snug">{item.q}</span>
               <span
                 className={`flex-shrink-0 w-5 h-5 rounded-full border border-[#2AADA0] flex items-center justify-center transition-transform ${open === i ? "rotate-45" : ""}`}
               >
@@ -43,7 +43,7 @@ export default function FaqAccordion({ heading, items }: Props) {
             {open === i && (
               <div className="px-6 pb-5 border-t border-[#EDE8E1]">
                 {item.a.split("\n").map((line, j) => (
-                  <p key={j} className="text-sm text-[#64748B] leading-relaxed mt-3">
+                  <p key={j} className="text-base text-[#64748B] leading-relaxed mt-3">
                     {line}
                   </p>
                 ))}

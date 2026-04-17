@@ -97,8 +97,8 @@ function PersonCard({ name, title, img }: { name: string; title: string; img: st
         <Image src={img} alt={name} width={96} height={96} className="w-full h-full object-cover grayscale" />
       </div>
       <div>
-        <p className="font-semibold text-sm text-white leading-tight">{name}</p>
-        <p className="text-xs text-white/45 mt-0.5">{title}</p>
+        <p className="font-semibold text-base text-white leading-tight">{name}</p>
+        <p className="text-sm text-white/45 mt-0.5">{title}</p>
       </div>
     </div>
   );
@@ -112,8 +112,8 @@ function TeamPill({ name, title, img }: { name: string; title: string; img: stri
         <Image src={img} alt={name} width={36} height={36} className="w-full h-full object-cover grayscale" />
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-white leading-tight truncate">{name}</p>
-        <p className="text-[10px] text-white/40 truncate">{title}</p>
+        <p className="text-sm font-semibold text-white leading-tight truncate">{name}</p>
+        <p className="text-xs text-white/40 truncate">{title}</p>
       </div>
     </div>
   );
@@ -178,7 +178,7 @@ export default function AboutPage() {
                     </a>
                   )}
                 </div>
-                <p className="md:w-3/4 text-[#64748B] text-sm leading-relaxed">{person.bio}</p>
+                <p className="md:w-3/4 text-[#64748B] text-base leading-relaxed">{person.bio}</p>
               </div>
             ))}
           </div>
@@ -186,8 +186,8 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {seniorTeam.map((person) => (
               <div key={person.name} className="text-center p-4 bg-white border border-[#EDE8E1]">
-                <h3 className="font-semibold text-[#0F1F35] text-sm leading-tight">{person.name}</h3>
-                <p className="text-xs text-[#64748B] mt-0.5">{person.title}</p>
+                <h3 className="font-semibold text-[#0F1F35] text-base leading-tight">{person.name}</h3>
+                <p className="text-sm text-[#64748B] mt-0.5">{person.title}</p>
               </div>
             ))}
           </div>

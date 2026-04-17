@@ -221,7 +221,7 @@ export default function HomePage() {
                   {f.body.map((b) => (
                     <div key={b.label} className="flex flex-col gap-1">
                       <p className="text-[#2AADA0] text-xs font-bold uppercase tracking-widest">{b.label}</p>
-                      <p className="text-[#0F1F35] text-sm leading-relaxed">{b.text}</p>
+                      <p className="text-[#0F1F35] text-base leading-relaxed">{b.text}</p>
                     </div>
                   ))}
                 </div>

@@ -139,8 +139,8 @@ export default function BravOnePage() {
               <div key={b.number} className="flex gap-5 p-6 border border-white/8 bg-white/4">
                 <span className="text-[#2AADA0] text-2xl font-extrabold leading-none flex-shrink-0">{b.number}</span>
                 <div>
-                  <h3 className="text-white font-bold text-sm uppercase tracking-wide mb-2">{b.title}</h3>
-                  <p className="text-white/50 text-sm leading-relaxed">{b.body}</p>
+                  <h3 className="text-white font-bold text-base uppercase tracking-wide mb-2">{b.title}</h3>
+                  <p className="text-white/50 text-base leading-relaxed">{b.body}</p>
                 </div>
               </div>
             ))}
@@ -164,7 +164,7 @@ export default function BravOnePage() {
                 <div className="flex-1 p-8 bg-white">
                   <span className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase">{s.step}</span>
                   <h3 className="text-lg font-extrabold text-[#0F1F35] uppercase tracking-wide mt-1 mb-2">{s.title}</h3>
-                  <p className="text-[#64748B] text-sm leading-relaxed">{s.body}</p>
+                  <p className="text-[#64748B] text-base leading-relaxed">{s.body}</p>
                 </div>
               </div>
             ))}
