@@ -37,54 +37,45 @@ const pillars = [
   },
 ];
 
+const sharedFeatures = [
+  "4 conflict management sessions per month",
+  "Edigital masks emulates facial expressions for those the shy when facing conflict",
+  "Empowerment through direct compromise",
+  "Early intervention is possible prior to escalation and potential legal action",
+  "Provides accountability that is crucial for preventing future conflict",
+  "Greater potential for long lasting personal and professional relationships",
+];
+
 const sessionTypes = [
   {
     label: "Personal",
     tag: "Individual",
-    description: "For individuals who need to manage a present conflict",
-    features: [
-      "Face-to-face video chat with all involved parties and a neutral Brāv One",
-      "Edigital masks emulate facial expressions for those who prefer privacy",
-      "Empowerment through direct compromise and guided dialogue",
-      "Early intervention before escalation or legal action",
-      "Accountability framework to maintain peace and prevent future conflict",
-      "Greater potential for lasting personal and professional relationships",
-      "Latest technology improves engagement and nonviolent outcomes",
-    ],
-    cta: { label: "Schedule a Session", href: "/login" },
-    primary: true,
+    price: "$15",
+    billingAnnual: "per month per user, billed annually",
+    billingMonthly: "or $20 month to month",
+    description: "For individuals who need to resolve a present conflict, whether at home, at work, or in daily life",
+    features: sharedFeatures,
+    personal: true,
   },
   {
     label: "Group",
     tag: "Organizations",
-    description: "For companies, schools, and sports leagues that need proactive or reactive conflict management",
-    features: [
-      "Chat platform for group discussions with all parties and a Brāv One",
-      "Edigital masks for those who prefer not to show their faces",
-      "Option to include Brāv One training and certification for your team",
-      "Early intervention before escalation or legal action",
-      "Accountability framework to maintain peace and prevent future conflict",
-      "Greater potential for lasting team and organizational relationships",
-      "Latest technology improves engagement and nonviolent outcomes",
-    ],
-    cta: { label: "Learn More", href: "/contact" },
-    primary: false,
+    price: "$30",
+    billingAnnual: "per month per user, billed annually",
+    billingMonthly: "or $40 month to month",
+    description: "For companies, schools, sports leagues etc, that may need management in the future or are currently in need of a solution",
+    features: sharedFeatures,
+    personal: false,
   },
   {
-    label: "Non-Profits",
+    label: "Nonprofit",
     tag: "Mission-Driven",
-    description: "For nonprofits that need conflict management support now or want to prepare for the future",
-    features: [
-      "Chat platform for discussions with all parties and a Brāv One",
-      "Edigital masks for those who prefer not to show their faces",
-      "Option to include Brāv One training and certification",
-      "Early intervention before escalation or legal action",
-      "Accountability framework to maintain peace and prevent future conflict",
-      "Greater potential for lasting community relationships",
-      "Latest technology improves engagement and nonviolent outcomes",
-    ],
-    cta: { label: "Learn More", href: "/contact" },
-    primary: false,
+    price: "$15",
+    billingAnnual: "per month per user, billed annually",
+    billingMonthly: "or $20 month to month",
+    description: "For nonprofits, that may need management in the future or are currently in need of a solution",
+    features: sharedFeatures,
+    personal: false,
   },
 ];
 
@@ -164,7 +155,7 @@ export default function SessionPage() {
                 <div className="w-10 h-10 flex items-center justify-center bg-[#2AADA0]/10 text-[#2AADA0]">
                   {p.icon}
                 </div>
-                <p className="text-[#0F1F35] text-sm leading-relaxed">{p.text}</p>
+                <p className="text-[#0F1F35] text-base leading-relaxed">{p.text}</p>
               </div>
             ))}
           </div>
@@ -182,20 +173,20 @@ export default function SessionPage() {
             {sessionTypes.map((s) => (
               <div
                 key={s.label}
-                className={`flex flex-col border ${s.primary ? "border-[#2AADA0]" : "border-[#EDE8E1]"} bg-white relative`}
+                className="flex flex-col border border-[#EDE8E1] bg-white"
               >
-                {s.primary && (
-                  <div className="bg-[#2AADA0] text-white text-[10px] font-bold uppercase tracking-widest text-center py-1.5">
-                    Most Popular
-                  </div>
-                )}
                 <div className="p-7 flex flex-col gap-4 flex-1">
-                  <div>
+                  <div className="h-[140px]">
                     <span className="text-[#2AADA0] text-[10px] font-bold uppercase tracking-widest">{s.tag}</span>
                     <h3 className="text-xl font-extrabold text-[#0F1F35] uppercase tracking-wide mt-0.5">
                       {s.label}
                     </h3>
-                    <p className="text-[#64748B] text-sm mt-1 leading-snug">{s.description}</p>
+                    <p className="text-[#64748B] text-base mt-1 leading-snug">{s.description}</p>
+                  </div>
+                  <div>
+                    <p className="text-5xl font-extrabold text-[#0F1F35]">{s.price}</p>
+                    <p className="text-xs text-[#64748B] mt-1">{s.billingAnnual}</p>
+                    <p className="text-xs text-[#64748B]">{s.billingMonthly}</p>
                   </div>
 
                   <div className="h-px bg-[#EDE8E1]" />
@@ -208,21 +199,35 @@ export default function SessionPage() {
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
                         </span>
-                        <span className="text-[#0F1F35] text-xs leading-relaxed">{f}</span>
+                        <span className="text-[#0F1F35] text-sm leading-relaxed">{f}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <Link
-                    href={s.cta.href}
-                    className={`mt-4 block text-center px-5 py-3 text-xs font-bold uppercase tracking-widest transition-colors ${
-                      s.primary
-                        ? "bg-[#2AADA0] text-white hover:bg-[#1D9E75]"
-                        : "bg-[#1B2E4B] text-white hover:bg-[#0F1F35]"
-                    }`}
-                  >
-                    {s.cta.label}
-                  </Link>
+                  {/* CTA buttons */}
+                  {s.personal ? (
+                    <div className="flex gap-3 mt-2">
+                      <Link
+                        href="/login"
+                        className="flex-1 text-center px-4 py-2.5 border border-[#EDE8E1] text-[#0F1F35] text-xs font-bold uppercase tracking-widest hover:border-[#2AADA0] hover:text-[#2AADA0] transition-colors"
+                      >
+                        Free Trial
+                      </Link>
+                      <Link
+                        href="/login"
+                        className="flex-1 text-center px-4 py-2.5 bg-[#2AADA0] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1D9E75] transition-colors"
+                      >
+                        Buy It
+                      </Link>
+                    </div>
+                  ) : (
+                    <Link
+                      href="/contact"
+                      className="block text-center px-5 py-2.5 bg-[#1B2E4B] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#0F1F35] transition-colors mt-2"
+                    >
+                      Learn More
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
@@ -238,7 +243,7 @@ export default function SessionPage() {
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Not sure which session type is right?
             </h2>
-            <p className="text-white/45 text-sm mt-2 max-w-md">
+            <p className="text-white/45 text-base mt-2 max-w-md">
               Reach out to the Brāv team — we can help you decide which option best fits your situation.
             </p>
           </div>
