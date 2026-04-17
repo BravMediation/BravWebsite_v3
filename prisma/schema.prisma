@@ -53,6 +53,8 @@ model User {
   id            String    @id @default(cuid())
   username      String    @unique
   email         String    @unique
+  firstName     String?
+  lastName      String?
   emailVerified DateTime?
   password      String?   // hashed, null for OAuth users
   image         String?
@@ -62,6 +64,7 @@ model User {
   sessions Session[]
   posts    Post[]
   votes    Vote[]
+  articles Article[]  // articles authored by this user
 
   passwordResetToken   String?   @unique
   passwordResetExpires DateTime?
@@ -104,4 +107,34 @@ model Vote {
   pollOption PollOption @relation(fields: [pollOptionId], references: [id], onDelete: Cascade)
 
   @@unique([userId, pollOptionId])
+}
+
+enum ArticleCategory {
+  CONFLICT_MANAGEMENT
+  COMMUNITY
+  TRAINING
+  RESEARCH
+  STORIES
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Article {
+  id          Int             @id @default(autoincrement())
+  title       String
+  slug        String          @unique
+  excerpt     String?         @db.Text
+  content     String          @db.Text
+  category    ArticleCategory @default(CONFLICT_MANAGEMENT)
+  status      ArticleStatus   @default(DRAFT)
+  fileUrl     String?         // uploaded document (PDF/doc)
+  authorId    String          // FK → User.id (required)
+  publishedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
 }
