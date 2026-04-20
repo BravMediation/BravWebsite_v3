@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ─── Brāv Design System ─────────────────────────────────────────────────────
-   Deep Navy  #1B2E4B  — authority, trust (nav, footer, dark sections)
-   Calm Teal  #2AADA0  — action, resolution (CTAs, links, active states)
-   Warm Sand  #F6F2ED  — human warmth (page bg, cards, surfaces)
+   Ink Navy    #12101e  — authority, depth (nav, footer, hero, dark sections)
+   Sky Cyan    #2cb9f1  — calm resolution, action (CTAs, highlights, links)
+   Cyan White  #f5fbfe  — clarity, openness (page bg, cards, surfaces)
 ──────────────────────────────────────────────────────────────────────────────*/
 :root {
-  --brav-navy:       #1B2E4B;   /* primary dark — nav, footer, hero             */
-  --brav-navy-deep:  #0F1F35;   /* deeper dark — quote section, team bg         */
-  --brav-teal:       #2AADA0;   /* primary action — CTAs, links, tags           */
-  --brav-teal-dark:  #1D9E75;   /* teal hover / secondary accent                */
-  --brav-sand:       #F6F2ED;   /* warm page background                         */
-  --brav-sand-light: #F7FAFC;   /* cool light section background                */
-  --brav-sand-mid:   #EDE8E1;   /* borders, dividers, card edges                */
-  --brav-text:       #0F1F35;   /* body text                                    */
-  --brav-muted:      #64748B;   /* secondary / muted text                       */
+  --brav-navy:       #12101e;   /* ink navy — nav, hero, dark sections           */
+  --brav-navy-deep:  #080611;   /* deepest dark — quotes, depth layers           */
+  --brav-teal:       #2cb9f1;   /* sky cyan — CTAs, links, accents               */
+  --brav-teal-dark:  #0e92c7;   /* cyan hover / pressed state                    */
+  --brav-sand:       #f5fbfe;   /* cyan-white page background                    */
+  --brav-sand-light: #e8f6fc;   /* cyan-washed section background                */
+  --brav-sand-mid:   #c2e8f8;   /* cyan-tinted borders, dividers                 */
+  --brav-text:       #12101e;   /* body text — same as navy                      */
+  --brav-muted:      #4e7d8f;   /* cyan-gray secondary text                      */
 
-  --background: #F6F2ED;
-  --foreground: #0F1F35;
+  --background: #f5fbfe;
+  --foreground: #12101e;
 }
 
 @theme inline {
