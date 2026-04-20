@@ -105,7 +105,7 @@ export default function Footer() {
                   alt={p.alt}
                   width={72}
                   height={28}
-                  className={`object-contain opacity-40 hover:opacity-80 transition-opacity ${p.noInvert ? "" : "brightness-0 invert"}`}
+                  className="object-contain opacity-40 hover:opacity-80 transition-opacity brightness-0 invert"
                 />
               </a>
             ))}
