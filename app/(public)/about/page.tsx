@@ -30,7 +30,7 @@ const seniorTeam = [
 ];
 
 const consultants = [
-  { name: "Dr. Christopher Smithmyer, LLM", title: "Vice President of International Affairs", img: "/img/team/Chris.jpg" },
+  { name: "Dr. Christopher Smithmyer, LLM", title: "VP, International Affairs", img: "/img/team/Chris.jpg" },
   { name: "Richard Prince", title: "Brāv Ambassador", img: "/img/team/richardprince.jpg" },
   { name: "Dr. Justin Wood", title: "Arbitration Head", img: "/img/team/wood.jpg" },
   { name: "Lorraine Segal", title: "Brāv Instructor", img: "/img/team/lorraine.jpg" },
@@ -87,136 +87,188 @@ const interns = [
   { name: "Do Heyong", title: "Software Developer", img: "/img/interns/heyong.jpg" },
 ];
 
-// ─── Components ──────────────────────────────────────────────────────────────
-
-function PersonCard({ name, title, img }: { name: string; title: string; img: string }) {
-  return (
-    <div className="flex flex-col items-center text-center gap-3">
-      <div className="w-24 h-24 rounded-full overflow-hidden ring-2 ring-brav-teal/30 flex-shrink-0">
-        <Image src={img} alt={name} width={96} height={96} className="w-full h-full object-cover grayscale" />
-      </div>
-      <div>
-        <p className="font-semibold text-base text-white leading-tight">{name}</p>
-        <p className="text-sm text-white/45 mt-0.5">{title}</p>
-      </div>
-    </div>
-  );
-}
-
-function TeamPill({ name, title, img }: { name: string; title: string; img: string }) {
-  return (
-    <div className="flex items-center gap-3 px-3 py-2 bg-white/5 border border-white/8 hover:bg-white/10 transition-colors">
-      <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-brav-teal/40">
-        <Image src={img} alt={name} width={36} height={36} className="w-full h-full object-cover grayscale" />
-      </div>
-      <div className="min-w-0">
-        <p className="text-sm font-semibold text-white leading-tight truncate">{name}</p>
-        <p className="text-xs text-white/40 truncate">{title}</p>
-      </div>
-    </div>
-  );
-}
-
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-brav-navy py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Our Mission</span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
-            We Create a Technology Paradox:
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative bg-brav-navy overflow-hidden px-6 py-28">
+        <div
+          className="absolute inset-0 opacity-[0.035] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--brav-sand) 1px, transparent 1px), linear-gradient(90deg, var(--brav-sand) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
+        <div
+          className="absolute right-0 top-0 w-[500px] h-full pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse 60% 80% at 100% 50%, color-mix(in srgb, var(--brav-teal) 10%, transparent), transparent)",
+          }}
+        />
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-px w-8 bg-brav-teal" />
+            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Our Mission</span>
+          </div>
+          <h1 className="font-[800] text-white leading-[1.04] tracking-tight mb-6"
+            style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
+            We Create a<br />
+            <span style={{
+              background: "linear-gradient(135deg, var(--brav-teal) 0%, var(--brav-teal-dark) 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}>Technology Paradox.</span>
           </h1>
-          <p className="text-white/55 text-lg md:text-xl max-w-2xl leading-relaxed">
+          <p className="font-[300] text-white/50 text-xl leading-relaxed max-w-2xl">
             Often heralded for its speed, we use tech to help our users{" "}
-            <strong className="text-white">slow down, listen, think</strong>, and ultimately have
-            successful conflict management.
+            <span className="text-white font-[800]">slow down, listen, think</span>
+            {" "}— and ultimately reach successful conflict resolution.
           </p>
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="bg-white py-16 px-6 border-b border-brav-sand-mid">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
-          <p className="text-brav-text text-base leading-relaxed md:w-2/3">
-            <strong className="text-brav-teal">Brāv </strong> trains anyone in conflict management strategy. These Brāv Ones in
-            turn help manage the conflicts of others through our face-to-face online chat platform,
-            instant messaging and more! Conflict managers, who are unknown to any and all parties,
-            called Brāv Ones, are ordinary people like you, trained through our virtual games to
-            manage issues amongst others. During a session, parties, together with the aid of a Brāv
-            One, discuss specific disputed issues in order to develop options, consider alternatives,
-            and reach a consensual agreement which assists all parties&rsquo; needs.
-          </p>
-          <div className="md:w-1/3 flex justify-center">
-            <Image src="/img/laptop_text_icon.png" alt="Brāv platform" width={240} height={240} className="object-contain" />
+      {/* ── Mission Body ──────────────────────────────────────────────── */}
+      <section className="bg-brav-sand py-20 px-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="font-[300] text-brav-text text-lg leading-[1.9]">
+              <span className="font-[800] text-brav-teal">Brāv</span> trains anyone in conflict management strategy. These Brāv Ones in turn help manage the conflicts of others through our face-to-face online chat platform, instant messaging and more.
+            </p>
+            <p className="font-[300] text-brav-muted text-lg leading-[1.9] mt-5">
+              Conflict managers — unknown to all parties, called Brāv Ones — are ordinary people trained through our virtual games to manage issues amongst others. Together with a Brāv One, parties discuss disputed issues, consider alternatives, and reach a consensual agreement.
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-full"
+                style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--brav-teal) 15%, transparent), transparent 70%)" }}
+              />
+              <Image
+                src="/img/laptop_text_icon.png"
+                alt="Brāv platform"
+                width={300}
+                height={300}
+                className="object-contain relative z-10 opacity-80"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Leadership Team */}
-      <section className="bg-brav-sand-light py-16 px-6">
+      {/* ── Leadership ────────────────────────────────────────────────── */}
+      <section className="bg-white py-20 px-6 border-y border-brav-sand-mid">
         <div className="max-w-5xl mx-auto">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Leadership</span>
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-brav-text mt-1 mb-10">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-px w-8 bg-brav-teal" />
+            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Leadership</span>
+          </div>
+          <h2 className="font-[800] text-brav-text mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Meet Our Team
           </h2>
 
-          <div className="flex flex-col gap-8 mb-10">
+          {/* Founders */}
+          <div className="flex flex-col gap-px bg-brav-sand-mid mb-10">
             {leadership.map((person) => (
-              <div key={person.name} className="flex flex-col md:flex-row gap-4 p-6 bg-white border border-brav-sand-mid">
-                <div className="md:w-1/4">
-                  <h3 className="font-bold text-brav-text leading-tight">{person.name}</h3>
-                  <p className="text-xs text-brav-teal font-semibold uppercase tracking-wide mt-0.5">{person.title}</p>
+              <div key={person.name} className="bg-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8">
+                <div>
+                  <h3 className="font-[800] text-brav-text text-lg leading-tight">{person.name}</h3>
+                  <p className="text-brav-teal text-[11px] font-[800] uppercase tracking-[0.15em] mt-1">{person.title}</p>
                   {person.linkedin && (
-                    <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2 text-xs text-brav-muted hover:text-brav-teal transition-colors">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <a
+                      href={person.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-4 text-[11px] font-[800] uppercase tracking-widest text-brav-muted hover:text-brav-teal transition-colors"
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                      </svg>
                       LinkedIn
                     </a>
                   )}
                 </div>
-                <p className="md:w-3/4 text-brav-muted text-base leading-relaxed">{person.bio}</p>
+                <p className="font-[300] text-brav-muted text-base leading-relaxed">{person.bio}</p>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {/* Senior team */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-brav-sand-mid">
             {seniorTeam.map((person) => (
-              <div key={person.name} className="text-center p-4 bg-white border border-brav-sand-mid">
-                <h3 className="font-semibold text-brav-text text-base leading-tight">{person.name}</h3>
-                <p className="text-sm text-brav-muted mt-0.5">{person.title}</p>
+              <div key={person.name} className="bg-white px-6 py-5">
+                <p className="font-[800] text-brav-text text-sm leading-tight">{person.name}</p>
+                <p className="text-brav-teal text-[11px] font-[800] uppercase tracking-widest mt-1">{person.title}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Consultants & Ambassadors */}
-      <section className="bg-brav-navy py-16 px-6">
+      {/* ── Consultants & Ambassadors ─────────────────────────────────── */}
+      <section className="bg-brav-navy py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Extended Team</span>
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white mt-1 mb-10">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-px w-8 bg-brav-teal" />
+            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Extended Team</span>
+          </div>
+          <h2 className="font-[800] text-white mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Consultants &amp; Ambassadors
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
             {consultants.map((person) => (
-              <PersonCard key={person.name} {...person} />
+              <div key={person.name} className="flex flex-col items-center text-center gap-3 group">
+                <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-brav-teal transition-colors flex-shrink-0">
+                  <Image
+                    src={person.img}
+                    alt={person.name}
+                    width={80}
+                    height={80}
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                  />
+                </div>
+                <div>
+                  <p className="font-[800] text-sm text-white leading-tight">{person.name}</p>
+                  <p className="text-[11px] text-brav-teal font-[800] uppercase tracking-widest mt-1">{person.title}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team / Interns */}
-      <section className="bg-brav-navy-deep py-16 px-6">
+      {/* ── Interns / Our People ──────────────────────────────────────── */}
+      <section className="bg-brav-navy-deep py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Our People</span>
-          <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white mt-1 mb-10">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="h-px w-8 bg-brav-teal" />
+            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Our People</span>
+          </div>
+          <h2 className="font-[800] text-white mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Our Team
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-white/5">
             {interns.map((person) => (
-              <TeamPill key={person.name + person.title} {...person} />
+              <div
+                key={person.name + person.title}
+                className="flex items-center gap-3 px-4 py-3 bg-brav-navy-deep hover:bg-white/5 transition-colors group"
+              >
+                <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 border border-white/10 group-hover:border-brav-teal transition-colors">
+                  <Image
+                    src={person.img}
+                    alt={person.name}
+                    width={36}
+                    height={36}
+                    className="w-full h-full object-cover grayscale"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-[800] text-sm text-white leading-tight truncate">{person.name}</p>
+                  <p className="text-[11px] text-white/40 truncate">{person.title}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>

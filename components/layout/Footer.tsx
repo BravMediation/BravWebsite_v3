@@ -66,6 +66,7 @@ export default function Footer() {
               {[
                 { label: "About", href: "/about" },
                 { label: "FAQ", href: "/faq" },
+                { label: "Articles", href: "/blog" },
                 { label: "Brāv Ones", href: "/brav-ones" },
                 { label: "Donate", href: "https://streamlabs.com/bravbrav" },
               ].map((l) => (

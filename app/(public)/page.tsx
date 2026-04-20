@@ -10,224 +10,273 @@ export const metadata: Metadata = {
 };
 
 const audiences = [
-  { icon: "/img/apple_icon.png", label: "Students", w: 72 },
-  { icon: "/img/tie_icon.png", label: "Employees", w: 52 },
-  { icon: "/img/handshake_icon.png", label: "Civic Organizations", w: 110 },
-  { icon: "/img/runningman_icon.png", label: "Sports Leagues", w: 72 },
-  { icon: "/img/people_icon.png", label: "Family", w: 110 },
-  { icon: "/img/mediator_icon.png", label: "Mediators", w: 72 },
-];
-
-const features = [
-  {
-    align: "left",
-    tag: "Step 01",
-    title: "Brāv One Training",
-    subtitle: "Become a certified conflict manager",
-    body: [
-      { label: "Training Game", text: "Virtual reality games where users navigate real conflict scenarios. Top scores earn certification and a spot in our matchmaking database." },
-      { label: "Smart Matching", text: "Our database stores certified Brāv Ones and uses intelligent queries to match the right person to each unique conflict." },
-    ],
-    cta: { label: "Become a Brāv One", href: "/brav-ones" },
-  },
-  {
-    align: "right",
-    tag: "Step 02",
-    title: "Videochat Management",
-    subtitle: "Be matched with a Brāv One — guided to resolution",
-    body: [
-      { label: "Chat Platform", text: "Discuss conflicts with all involved parties and a neutral third-party Brāv One — face to face, online." },
-      { label: "Edigital Masks", text: "Custom digital masks emulate facial expressions for those who may be shy to show their face." },
-    ],
-    cta: { label: "Schedule a Session", href: "/session" },
-  },
-  {
-    align: "left",
-    tag: "Step 03",
-    title: "Join the Discussion",
-    subtitle: "Share, vote, and learn from the community",
-    body: [
-      { label: "Community Feed", text: "Upload videos explaining or demonstrating a conflict you've witnessed or experienced — then vote and comment." },
-    ],
-    cta: { label: "Enter Discussion", href: "/discussion" },
-  },
+  { icon: "/img/apple_icon.png",      label: "Students",            w: 52  },
+  { icon: "/img/tie_icon.png",        label: "Employees",           w: 40  },
+  { icon: "/img/handshake_icon.png",  label: "Civic Organizations", w: 80  },
+  { icon: "/img/runningman_icon.png", label: "Sports Leagues",      w: 52  },
+  { icon: "/img/people_icon.png",     label: "Families",            w: 80  },
+  { icon: "/img/mediator_icon.png",   label: "Mediators",           w: 52  },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-6rem)] flex items-center px-6 py-24 overflow-hidden bg-brav-navy">
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative min-h-screen flex items-center bg-brav-navy overflow-hidden px-6 py-28">
+        {/* Subtle grain-like radial pattern */}
         <div
-          className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(var(--brav-teal) 1px, transparent 1px), linear-gradient(90deg, var(--brav-teal) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
+              "radial-gradient(ellipse 80% 60% at 70% 50%, color-mix(in srgb, var(--brav-teal) 12%, transparent) 0%, transparent 70%)",
           }}
         />
-        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-brav-teal/10 blur-[120px] pointer-events-none" />
+        {/* Thin grid lines */}
+        <div
+          className="absolute inset-0 opacity-[0.035] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--brav-sand) 1px, transparent 1px), linear-gradient(90deg, var(--brav-sand) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div className="flex flex-col gap-7">
-            <span className="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-brav-teal/15 border border-brav-teal/30 text-brav-teal text-xs font-bold tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-brav-teal" />
-              Conflict Resolution Platform
-            </span>
+        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] tracking-tight">
-              Online<br />
-              <span className="text-brav-teal">Conflict</span><br />
-              Management
+          {/* — Copy — */}
+          <div className="flex flex-col gap-8">
+            {/* Eyebrow */}
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-brav-teal" />
+              <span className="text-brav-teal text-[11px] font-bold tracking-[0.2em] uppercase">
+                Online Mediation Platform
+              </span>
+            </div>
+
+            {/* Headline — Raleway 800, very large */}
+            <h1 className="font-[800] text-white leading-[1.04] tracking-tight"
+              style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}>
+              Resolve Conflicts.<br />
+              <span
+                style={{
+                  background: "linear-gradient(135deg, var(--brav-teal) 0%, var(--brav-teal-dark) 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Build Peace.
+              </span>
             </h1>
 
-            <p className="text-white/55 text-lg leading-relaxed max-w-sm">
-              Brāv trains anyone in conflict management strategy. Trained Brāv Ones then resolve the conflicts of others — directly on our platform.
+            <p className="font-[300] text-white/50 text-xl leading-[1.8] max-w-[440px]">
+              Brāv pairs every conflict with a certified human mediator — guided by smart matching, resolved face to face.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/brav-ones"
-                className="px-6 py-3 bg-brav-teal text-white font-bold text-sm uppercase tracking-wider hover:bg-brav-teal-dark transition-colors"
+                className="px-8 py-4 bg-brav-teal text-white font-[800] text-[11px] tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
               >
                 Become a Brāv One
               </Link>
               <Link
                 href="/session"
-                className="px-6 py-3 border border-white/25 text-white/75 font-bold text-sm uppercase tracking-wider hover:border-white hover:text-white transition-colors"
+                className="px-8 py-4 border border-white/15 text-white/60 font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-white/40 hover:text-white/90 transition-colors"
               >
                 Schedule a Session
               </Link>
             </div>
           </div>
 
-          <div className="hidden md:flex justify-center items-center relative">
-            <div className="absolute w-80 h-80 rounded-full bg-brav-teal/8 blur-3xl" />
+          {/* — Image — */}
+          <div className="hidden lg:flex items-center justify-center relative">
+            {/* Glow rings */}
+            <div className="absolute w-[340px] h-[340px] rounded-full border border-white/5" />
+            <div className="absolute w-[460px] h-[460px] rounded-full border border-white/[0.03]" />
+            {/* Violet glow blob */}
+            <div
+              className="absolute w-64 h-64 rounded-full pointer-events-none"
+              style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--brav-teal) 18%, transparent) 0%, transparent 70%)" }}
+            />
             <Image
               src="/img/brav-head.png"
-              alt="Brāv Platform"
-              width={500}
-              height={400}
-              className="object-contain relative z-10 drop-shadow-2xl"
+              alt="Brāv"
+              width={460}
+              height={380}
+              className="object-contain relative z-10"
               priority
             />
           </div>
         </div>
+
+        {/* Bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+          style={{ background: "linear-gradient(to bottom, transparent, var(--brav-navy))" }} />
       </section>
 
-      {/* ── Video ───────────────────────────────────────────────────── */}
+      {/* ── Video ─────────────────────────────────────────────────────── */}
       <section className="bg-brav-navy-deep">
-        <div className="border-y border-brav-teal/20">
-          <YouTubePlayer videoId="CtjDCjkiYjQ" />
+        <YouTubePlayer videoId="CtjDCjkiYjQ" />
+      </section>
+
+      {/* ── How It Works — dark, numbered rows ──────────────────────── */}
+      <section className="bg-brav-navy py-28 px-6">
+        <div className="max-w-5xl mx-auto">
+
+          <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">How it works</p>
+          <h2 className="font-[800] text-white mb-16" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+            Three steps to resolution
+          </h2>
+
+          <div className="flex flex-col divide-y divide-white/8">
+
+            {/* Row 1 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">01</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Trained</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Navigate real conflict scenarios in our training simulator. Top scorers earn Brāv One certification.
+                </p>
+              </div>
+              <Link href="/brav-ones"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Become a Brāv One <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+            {/* Row 2 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">02</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Matched</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Smart algorithms pair you with the right Brāv One — then connect everyone face to face in a secure video session.
+                </p>
+              </div>
+              <Link href="/session"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Schedule a Session <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+            {/* Row 3 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">03</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Resolved</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Share and learn from real scenarios in our community feed. Digital masks ensure privacy for those who need it.
+                </p>
+              </div>
+              <Link href="/discussion"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Join Discussion <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+          </div>
         </div>
       </section>
 
-      {/* ── Who ─────────────────────────────────────────────────────── */}
-      <section className="bg-brav-sand-light py-24 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-3">Who is it for?</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brav-text mb-4">
-            People across every corner of society
-          </h2>
-          <p className="text-brav-muted mb-14 max-w-md mx-auto">
-            From schools to boardrooms, sports leagues to families — conflict is universal. So is Brāv.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
+      {/* ── Who It's For ──────────────────────────────────────────────── */}
+      <section className="bg-white py-28 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-14">
+            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">Built for everyone</p>
+            <h2 className="font-[800] text-brav-text leading-tight"
+              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              Conflict is universal.<br />So is Brāv.
+            </h2>
+            <p className="font-[300] text-brav-muted text-lg mt-4 max-w-sm leading-relaxed">
+              From schools to boardrooms — every community deserves a path to peace.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {audiences.map((a) => (
               <div
                 key={a.label}
-                className="flex flex-col items-center gap-4 p-6 bg-white border border-brav-sand-mid hover:border-brav-teal hover:shadow-sm transition-all group"
+                className="group flex items-center gap-4 px-6 py-5 border-2 border-brav-sand-mid hover:border-brav-teal hover:bg-brav-sand-light transition-all cursor-default"
               >
-                <div className="h-20 flex items-center justify-center">
-                  <Image src={a.icon} alt={a.label} width={a.w} height={a.w} className="object-contain" />
+                <div className="w-10 flex items-center justify-center flex-shrink-0">
+                  <Image
+                    src={a.icon}
+                    alt=""
+                    width={a.w}
+                    height={a.w}
+                    className="object-contain opacity-40 group-hover:opacity-70 transition-opacity"
+                    style={{ maxWidth: "2.5rem", maxHeight: "2.5rem" }}
+                  />
                 </div>
-                <p className="text-xs font-bold text-brav-text uppercase tracking-widest text-center group-hover:text-brav-teal transition-colors">
+                <span className="font-[800] text-[11px] uppercase tracking-widest text-brav-muted group-hover:text-brav-text transition-colors">
                   {a.label}
-                </p>
+                </span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Quote ───────────────────────────────────────────────────── */}
-      <section className="bg-brav-navy-deep py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="text-brav-teal text-6xl font-serif leading-none mb-4 opacity-40">&ldquo;</div>
-          <blockquote className="text-white text-xl md:text-2xl font-light leading-relaxed mb-6">
+      {/* ── Quote ─────────────────────────────────────────────────────── */}
+      <section className="bg-brav-navy-deep py-28 px-6">
+        <div className="max-w-2xl mx-auto">
+          {/* Big decorative quote mark */}
+          <div
+            className="font-[800] leading-none mb-6 select-none"
+            style={{
+              fontSize: "6rem",
+              background: "linear-gradient(135deg, var(--brav-teal) 0%, transparent 80%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            &ldquo;
+          </div>
+          <blockquote className="font-[300] text-white/75 text-xl md:text-2xl leading-[1.75] mb-10">
             The goal of peace operations is not military victory. The conflict is
             the enemy, rather than specific enemy forces.
           </blockquote>
-          <div className="flex items-center justify-center gap-3">
-            <div className="w-8 h-px bg-brav-teal" />
-            <p className="text-brav-teal text-sm font-semibold tracking-wide">Richard Rinaldo, 1994</p>
-            <div className="w-8 h-px bg-brav-teal" />
+          <div className="flex items-center gap-4">
+            <div className="h-px w-6 bg-brav-teal" />
+            <span className="font-[800] text-[11px] uppercase tracking-widest text-brav-teal">
+              Richard Rinaldo — 1994
+            </span>
           </div>
-          <p className="text-white/35 text-xs mt-2 tracking-wide">US Army Field Manual 100-23: Peace Operations</p>
+          <p className="font-[300] text-white/60 text-xs mt-2 ml-10 tracking-wide">
+            US Army Field Manual 100-23: Peace Operations
+          </p>
         </div>
       </section>
 
-      {/* ── What ────────────────────────────────────────────────────── */}
-      <section className="bg-brav-sand py-24 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-3">What we do</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-brav-text mb-14">
-            Technology that facilitates the best experience
-          </h2>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <div className="flex-1 max-w-[220px] flex flex-col items-center gap-4 p-8 bg-white border border-brav-sand-mid">
-              <Image src="/img/laptop_icon.png" alt="Community conflict managers" width={140} height={140} className="object-contain" style={{ filter: "brightness(0) saturate(100%) invert(17%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(20%) contrast(50%)" }} />
-              <p className="text-xs font-bold text-brav-text uppercase tracking-widest text-center leading-relaxed">
-                Trained Community Members as Conflict Managers
-              </p>
-            </div>
-            <div className="flex flex-col items-center gap-1 px-4">
-              <div className="text-3xl font-bold text-brav-teal">+</div>
-              <div className="w-px h-8 bg-brav-sand-mid" />
-            </div>
-            <div className="flex-1 max-w-[220px] flex flex-col items-center gap-4 p-8 bg-white border border-brav-sand-mid">
-              <Image src="/img/handshake_icon.png" alt="Integration in society" width={140} height={140} className="object-contain" style={{ filter: "brightness(0) saturate(100%) invert(17%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(20%) contrast(55%)" }} />
-              <p className="text-xs font-bold text-brav-text uppercase tracking-widest text-center leading-relaxed">
-                Integration of Brāv Trainers in All Corners of Society
-              </p>
-            </div>
+      {/* ── Final CTA ─────────────────────────────────────────────────── */}
+      <section className="bg-brav-sand-light py-28 px-6">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-12">
+          <div className="flex-1">
+            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-4">Start today</p>
+            <h2 className="font-[800] text-brav-text leading-[1.05]"
+              style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}>
+              Ready to resolve?
+            </h2>
+            <p className="font-[300] text-brav-muted text-lg mt-4 max-w-sm leading-relaxed">
+              Join thousands finding peace through certified, human-centered mediation.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* ── Feature Cards ───────────────────────────────────────────── */}
-      <section className="bg-white py-24 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col gap-0">
-          {features.map((f, i) => (
-            <div
-              key={f.title}
-              className={`flex flex-col md:flex-row ${f.align === "right" ? "md:flex-row-reverse" : ""} border border-brav-sand-mid ${i > 0 ? "border-t-0" : ""}`}
+          <div className="flex flex-col sm:flex-row gap-3 md:pb-1">
+            <Link
+              href="/brav-ones"
+              className="px-8 py-4 bg-brav-teal text-white font-[800] text-[11px] tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
             >
-              <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
-              <div className="flex-1 p-8 md:p-12 bg-white">
-                <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">{f.tag}</span>
-                <h3 className="text-2xl md:text-3xl font-extrabold text-brav-text uppercase tracking-wide mt-1 mb-1">
-                  {f.title}
-                </h3>
-                <p className="text-brav-muted text-sm mb-7">{f.subtitle}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                  {f.body.map((b) => (
-                    <div key={b.label} className="flex flex-col gap-1">
-                      <p className="text-brav-teal text-xs font-bold uppercase tracking-widest">{b.label}</p>
-                      <p className="text-brav-text text-base leading-relaxed">{b.text}</p>
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href={f.cta.href}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-brav-navy text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-navy-deep transition-colors"
-                >
-                  {f.cta.label}
-                  <span className="text-brav-teal">→</span>
-                </Link>
-              </div>
-            </div>
-          ))}
+              Become a Brāv One
+            </Link>
+            <Link
+              href="/session"
+              className="px-8 py-4 border border-brav-sand-mid text-brav-text font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-brav-teal hover:text-brav-teal transition-colors bg-white"
+            >
+              Book a Session
+            </Link>
+          </div>
         </div>
       </section>
     </>
