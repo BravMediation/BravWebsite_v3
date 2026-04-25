@@ -48,15 +48,15 @@ export default function HomePage() {
             {/* Eyebrow */}
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-brav-teal" />
-              <span className="text-brav-teal text-[11px] font-bold tracking-[0.2em] uppercase">
-                Online Mediation Platform
+              <span className="text-brav-teal text-[15px] font-bold tracking-[0.2em] uppercase">
+                Manage Conflicts. Build Peace.
               </span>
             </div>
 
             {/* Headline — Raleway 800, very large */}
             <h1 className="font-[800] text-white leading-[1.04] tracking-tight"
-              style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}>
-              Resolve Conflicts.<br />
+              style={{ fontSize: "clamp(3rem, 7vw, 4.5rem)" }}>
+              Online Conflict<br />
               <span
                 style={{
                   background: "linear-gradient(135deg, var(--brav-teal) 0%, var(--brav-teal-dark) 100%)",
@@ -64,12 +64,12 @@ export default function HomePage() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Build Peace.
+                Management<br />Platform.<br />
               </span>
             </h1>
 
             <p className="font-[300] text-white/50 text-xl leading-[1.8] max-w-[440px]">
-              Brāv pairs every conflict with a certified human mediator — guided by smart matching, resolved face to face.
+              Conflict management, powered by people. Brāv trains everyday mediators and puts them to work — right on the platform
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -79,12 +79,14 @@ export default function HomePage() {
               >
                 Become a Brāv One
               </Link>
-              <Link
-                href="/session"
-                className="px-8 py-4 border border-white/15 text-white/60 font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-white/40 hover:text-white/90 transition-colors"
+              <a
+                href="https://www.youtube.com/watch?v=emIz-fkxm4c"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 border border-white/40 text-white/60 font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-white/40 hover:text-white/90 transition-colors"
               >
-                Schedule a Session
-              </Link>
+                ▶ Walkthrough
+              </a>
             </div>
           </div>
 
@@ -104,6 +106,7 @@ export default function HomePage() {
               width={460}
               height={380}
               className="object-contain relative z-10"
+              style={{ height: "auto" }}
               priority
             />
           </div>
@@ -117,66 +120,6 @@ export default function HomePage() {
       {/* ── Video ─────────────────────────────────────────────────────── */}
       <section className="bg-brav-navy-deep">
         <YouTubePlayer videoId="CtjDCjkiYjQ" />
-      </section>
-
-      {/* ── How It Works — dark, numbered rows ──────────────────────── */}
-      <section className="bg-brav-navy py-28 px-6">
-        <div className="max-w-5xl mx-auto">
-
-          <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">How it works</p>
-          <h2 className="font-[800] text-white mb-16" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-            Three steps to resolution
-          </h2>
-
-          <div className="flex flex-col divide-y divide-white/8">
-
-            {/* Row 1 */}
-            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
-              <span className="font-[800] text-5xl leading-none text-brav-teal">01</span>
-              <div>
-                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Trained</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
-                  Navigate real conflict scenarios in our training simulator. Top scorers earn Brāv One certification.
-                </p>
-              </div>
-              <Link href="/brav-ones"
-                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
-                Become a Brāv One <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            {/* Row 2 */}
-            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
-              <span className="font-[800] text-5xl leading-none text-brav-teal">02</span>
-              <div>
-                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Matched</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
-                  Smart algorithms pair you with the right Brāv One — then connect everyone face to face in a secure video session.
-                </p>
-              </div>
-              <Link href="/session"
-                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
-                Schedule a Session <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            {/* Row 3 */}
-            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
-              <span className="font-[800] text-5xl leading-none text-brav-teal">03</span>
-              <div>
-                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Get Resolved</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
-                  Share and learn from real scenarios in our community feed. Digital masks ensure privacy for those who need it.
-                </p>
-              </div>
-              <Link href="/discussion"
-                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
-                Join Discussion <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-          </div>
-        </div>
       </section>
 
       {/* ── Who It's For ──────────────────────────────────────────────── */}
@@ -246,6 +189,119 @@ export default function HomePage() {
           <p className="font-[300] text-white/60 text-xs mt-2 ml-10 tracking-wide">
             US Army Field Manual 100-23: Peace Operations
           </p>
+        </div>
+      </section>
+
+      {/* ── What We Do ───────────────────────────────────────────────── */}
+      <section className="bg-brav-sand py-28 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-16">
+            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">What we do</p>
+            <h2 className="font-[800] text-brav-text leading-tight"
+              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              Technology to facilitate the best<br />experience and individual&rsquo;s need
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-brav-sand-mid">
+
+            {/* Card 1 */}
+            <div className="bg-white p-10 md:p-12 flex flex-col gap-6 group hover:bg-brav-sand-light transition-colors">
+              <div className="w-12 h-12 border-2 border-brav-teal flex items-center justify-center flex-shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brav-teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-[800] text-brav-text text-xl uppercase tracking-wide leading-snug mb-3">
+                  Trained Community Members as Conflict Managers
+                </h3>
+                <p className="font-[300] text-brav-muted text-base leading-relaxed">
+                  Ordinary people, trained through our virtual conflict scenarios, earn certification as Brāv Ones — neutral, skilled, and ready to help.
+                </p>
+              </div>
+              <div className="mt-auto h-px w-10 bg-brav-teal group-hover:w-16 transition-all duration-300" />
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-white p-10 md:p-12 flex flex-col gap-6 group hover:bg-brav-sand-light transition-colors">
+              <div className="w-12 h-12 border-2 border-brav-teal flex items-center justify-center flex-shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brav-teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-[800] text-brav-text text-xl uppercase tracking-wide leading-snug mb-3">
+                  Integration of Brāv Trainers in All Corners of Society
+                </h3>
+                <p className="font-[300] text-brav-muted text-base leading-relaxed">
+                  From schools to corporations, sports leagues to civic organizations — Brāv Ones are embedded where conflict happens most.
+                </p>
+              </div>
+              <div className="mt-auto h-px w-10 bg-brav-teal group-hover:w-16 transition-all duration-300" />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── How It Works — dark, numbered rows ──────────────────────── */}
+      <section className="bg-brav-navy py-28 px-6">
+        <div className="max-w-5xl mx-auto">
+
+          <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">How it works</p>
+          <h2 className="font-[800] text-white mb-16" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+            Train, match, and manage — in three steps
+          </h2>
+
+          <div className="flex flex-col divide-y divide-white/8">
+
+            {/* Row 1 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">01</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Brāv One Training</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Play through virtual conflict scenarios and decide how to handle them. Top scorers are certified and entered into our database to help manage others&rsquo; conflicts.
+                </p>
+              </div>
+              <Link href="/brav-ones"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Become a Brāv One <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+            {/* Row 2 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">02</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Videochat Management</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Get matched with a Brāv One and discuss your conflict with all involved parties in a guided video session. Edigital masks let you participate without showing your face.
+                </p>
+              </div>
+              <Link href="/session"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Schedule a Session <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+            {/* Row 3 */}
+            <div className="group grid grid-cols-[4rem_1fr_auto] items-center gap-8 py-10 bg-white/[0.04] hover:bg-white/[0.07] transition-colors px-2 -mx-2 border-l-[3px] border-brav-teal pl-4">
+              <span className="font-[800] text-5xl leading-none text-brav-teal">03</span>
+              <div>
+                <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Join the Discussion</h3>
+                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                  Upload videos of conflicts you&rsquo;ve witnessed or been part of, then vote and comment. Learn from real scenarios shared by the community.
+                </p>
+              </div>
+              <Link href="/discussion"
+                className="hidden sm:inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal whitespace-nowrap group-hover:gap-3 transition-all">
+                Join Discussion <span aria-hidden>→</span>
+              </Link>
+            </div>
+
+          </div>
         </div>
       </section>
 

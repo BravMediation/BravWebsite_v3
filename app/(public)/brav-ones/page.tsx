@@ -94,6 +94,7 @@ export default function BravOnePage() {
               width={380}
               height={340}
               className="object-contain drop-shadow-2xl"
+              style={{ height: "auto" }}
               priority
             />
           </div>
