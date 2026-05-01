@@ -70,14 +70,14 @@ export default function BravOnePage() {
               <span className="text-brav-teal">Brāv One</span>
             </h1>
             <p className="text-white/55 text-lg leading-relaxed max-w-md">
-              Manage sessions by providing helpful, unbiased guidance to all parties during online conflict resolution sessions.
+              Manage sessions by providing helpful, unbiased guidance to all parties during online conflict management sessions.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
-                href="/brav-ones/game"
+                href="/signup"
                 className="px-7 py-3 bg-brav-teal text-white font-bold text-sm uppercase tracking-wider hover:bg-brav-teal-dark transition-colors"
               >
-                Start Training
+                Sign Up
               </Link>
               <Link
                 href="/about"
@@ -117,7 +117,7 @@ export default function BravOnePage() {
             {problems.map((p) => (
               <div key={p.label} className="flex flex-col items-center gap-4 p-6 bg-white border border-brav-sand-mid">
                 <div className="h-20 flex items-center justify-center">
-                  <Image src={p.icon} alt={p.label} width={p.w} height={p.w} className="object-contain" style={{ filter: "brightness(0) saturate(100%) invert(58%) sepia(34%) saturate(632%) hue-rotate(138deg) brightness(91%) contrast(87%)" }} />
+                  <Image src={p.icon} alt={p.label} width={64} height={64} className="object-contain brightness-0 opacity-40" style={{ width: "auto", height: "auto", maxWidth: "3.5rem", maxHeight: "3.5rem" }} />
                 </div>
                 <p className="text-xs font-bold text-brav-text uppercase tracking-widest text-center">{p.label}</p>
               </div>
