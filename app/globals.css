@@ -13,11 +13,18 @@
   --brav-sand:       #f5fbfe;   /* cyan-white page background                    */
   --brav-sand-light: #e8f6fc;   /* cyan-washed section background                */
   --brav-sand-mid:   #c2e8f8;   /* cyan-tinted borders, dividers                 */
-  --brav-text:       #12101e;   /* body text — same as navy                      */
-  --brav-muted:      #4e7d8f;   /* cyan-gray secondary text                      */
+  --brav-text:       var(--brav-navy); /* body text — same as navy               */
+  --brav-muted:      #426b7b;   /* cyan-gray secondary text                      */
 
-  --background: #f5fbfe;
-  --foreground: #12101e;
+  /* Accessible text colors (all at least 4.5:1 on their intended background) */
+  --brav-teal-ink:       #0a6e99;          /* cyan text and links on LIGHT backgrounds */
+  --brav-on-teal:        var(--brav-navy); /* text on cyan buttons                     */
+  --brav-on-dark-strong: color-mix(in srgb, white 80%, transparent); /* outline buttons, nav actions */
+  --brav-on-dark:        color-mix(in srgb, white 75%, transparent); /* body text on dark sections   */
+  --brav-on-dark-subtle: color-mix(in srgb, white 60%, transparent); /* dates, legal, fine print     */
+
+  --background: var(--brav-sand);
+  --foreground: var(--brav-text);
 }
 
 @theme inline {
@@ -30,6 +37,15 @@
   --color-brav-sand-mid:   var(--brav-sand-mid);
   --color-brav-text:       var(--brav-text);
   --color-brav-muted:      var(--brav-muted);
+  --color-brav-teal-ink:       var(--brav-teal-ink);
+  --color-brav-on-teal:        var(--brav-on-teal);
+  --color-brav-on-dark-strong: var(--brav-on-dark-strong);
+  --color-brav-on-dark:        var(--brav-on-dark);
+  --color-brav-on-dark-subtle: var(--brav-on-dark-subtle);
+
+  /* Type sizes between Tailwind's defaults */
+  --text-brav-sm: 0.8125rem;  /* 13px — compact nav            */
+  --text-brav-md: 0.9375rem;  /* 15px — eyebrows, large buttons */
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -132,7 +132,7 @@ export default function FaqPage() {
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
             Frequently Asked Questions
           </h1>
-          <p className="text-white/55 text-lg max-w-xl leading-relaxed">
+          <p className="text-brav-on-dark text-lg max-w-xl leading-relaxed">
             Find answers to common questions about Brāv, becoming a Brāv One, and managing conflicts on our platform.
           </p>
         </div>

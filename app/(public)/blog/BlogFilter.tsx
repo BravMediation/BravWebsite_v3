@@ -31,7 +31,7 @@ export default function BlogFilter() {
   ];
 
   return (
-    <section className="bg-white border-b border-brav-sand-mid px-6 py-5 sticky top-[6rem] z-10">
+    <section className="bg-white border-b border-brav-sand-mid px-6 py-5 sticky top-16 md:top-24 z-10">
       <div className="max-w-5xl mx-auto flex items-center gap-3 flex-wrap">
         <span className="text-brav-muted text-xs font-bold uppercase tracking-widest mr-2">Filter:</span>
         {options.map(({ key, label }) => {
@@ -40,7 +40,7 @@ export default function BlogFilter() {
             <button
               key={key}
               onClick={() => select(key)}
-              className={`px-3 py-1.5 text-xs font-bold uppercase tracking-widest border transition-colors ${
+              className={`px-3 py-1.5 text-sm font-bold uppercase tracking-widest border transition-colors ${
                 isActive
                   ? "bg-brav-navy text-white border-brav-navy"
                   : "text-brav-muted border-brav-sand-mid hover:border-brav-navy hover:text-brav-navy"

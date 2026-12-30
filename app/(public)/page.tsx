@@ -48,7 +48,7 @@ export default function HomePage() {
             {/* Eyebrow */}
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-brav-teal" />
-              <span className="text-brav-teal text-[15px] font-bold tracking-[0.2em] uppercase">
+              <span className="text-brav-teal text-brav-md font-bold tracking-[0.2em] uppercase">
                 Manage Conflicts. Build Peace.
               </span>
             </div>
@@ -68,14 +68,14 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="font-[300] text-white/50 text-xl leading-[1.8] max-w-[440px]">
-              Conflict management, powered by people. Brāv trains everyday mediators and puts them to work — right on the platform
+            <p className="font-[400] text-brav-on-dark text-xl leading-[1.8] max-w-[440px]">
+              Conflict management, powered by people. Brāv trains everyday mediators and puts them to work — right on the platform.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/brav-ones"
-                className="px-8 py-4 bg-brav-teal text-white font-[800] text-[11px] tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
+                className="px-8 py-4 bg-brav-teal text-brav-on-teal font-[800] text-sm tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
               >
                 Become a Brāv One
               </Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
                 href="https://www.youtube.com/watch?v=emIz-fkxm4c"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 border border-white/40 text-white/60 font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-white/40 hover:text-white/90 transition-colors"
+                className="px-8 py-4 border border-white/40 text-brav-on-dark-strong font-[800] text-sm tracking-[0.18em] uppercase hover:border-white hover:text-white transition-colors"
               >
                 ▶ Walkthrough
               </a>
@@ -93,19 +93,19 @@ export default function HomePage() {
           {/* — Image — */}
           <div className="hidden lg:flex items-center justify-center relative">
             {/* Glow rings */}
-            <div className="absolute w-[340px] h-[340px] rounded-full border border-white/5" />
-            <div className="absolute w-[460px] h-[460px] rounded-full border border-white/[0.03]" />
+            <div className="absolute w-[400px] h-[400px] rounded-full border border-white/5" />
+            <div className="absolute w-[540px] h-[540px] rounded-full border border-white/[0.03]" />
             {/* Violet glow blob */}
             <div
               className="absolute w-64 h-64 rounded-full pointer-events-none"
               style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--brav-teal) 18%, transparent) 0%, transparent 70%)" }}
             />
             <Image
-              src="/img/brav-head.png"
+              src="/img/lion_icon_grey.png"
               alt="Brāv"
-              width={460}
-              height={380}
-              className="object-contain relative z-10"
+              width={600}
+              height={600}
+              className="object-contain relative z-10 brightness-0 invert"
               style={{ height: "auto" }}
               priority
             />
@@ -126,12 +126,12 @@ export default function HomePage() {
       <section className="bg-white py-28 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-14">
-            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">Built for everyone</p>
+            <p className="text-brav-md font-[800] tracking-[0.2em] uppercase text-brav-teal-ink mb-3">Built for everyone</p>
             <h2 className="font-[800] text-brav-text leading-tight"
-              style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              style={{ fontSize: "clamp(2.25rem, 4.5vw, 3.5rem)" }}>
               Conflict is universal.<br />So is Brāv.
             </h2>
-            <p className="font-[300] text-brav-muted text-lg mt-4 max-w-sm leading-relaxed">
+            <p className="font-[300] text-brav-muted text-xl mt-4 max-w-md leading-relaxed">
               From schools to boardrooms — every community deserves a path to peace.
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function HomePage() {
                     style={{ maxWidth: "2.5rem", maxHeight: "2.5rem" }}
                   />
                 </div>
-                <span className="font-[800] text-[11px] uppercase tracking-widest text-brav-muted group-hover:text-brav-text transition-colors">
+                <span className="font-[800] text-[11px] lg:text-sm uppercase tracking-widest text-brav-muted group-hover:text-brav-text transition-colors">
                   {a.label}
                 </span>
               </div>
@@ -163,7 +163,7 @@ export default function HomePage() {
 
       {/* ── Quote ─────────────────────────────────────────────────────── */}
       <section className="bg-brav-navy-deep py-28 px-6">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           {/* Big decorative quote mark */}
           <div
             className="font-[800] leading-none mb-6 select-none"
@@ -176,17 +176,17 @@ export default function HomePage() {
           >
             &ldquo;
           </div>
-          <blockquote className="font-[300] text-white/75 text-xl md:text-2xl leading-[1.75] mb-10">
+          <blockquote className="font-[300] text-brav-on-dark text-2xl md:text-3xl leading-relaxed mb-10">
             The goal of peace operations is not military victory. The conflict is
             the enemy, rather than specific enemy forces.
           </blockquote>
           <div className="flex items-center gap-4">
             <div className="h-px w-6 bg-brav-teal" />
-            <span className="font-[800] text-[11px] uppercase tracking-widest text-brav-teal">
+            <span className="font-[800] text-brav-md uppercase tracking-widest text-brav-teal">
               Richard Rinaldo — 1994
             </span>
           </div>
-          <p className="font-[300] text-white/60 text-xs mt-2 ml-10 tracking-wide">
+          <p className="font-[300] text-brav-on-dark text-base mt-2 ml-10 tracking-wide">
             US Army Field Manual 100-23: Peace Operations
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function HomePage() {
       <section className="bg-brav-sand py-28 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-16">
-            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-3">What we do</p>
+            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal-ink mb-3">What we do</p>
             <h2 className="font-[800] text-brav-text leading-tight"
               style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
               Technology to facilitate the best<br />experience and individual&rsquo;s need
@@ -261,7 +261,7 @@ export default function HomePage() {
               <span className="font-[800] text-5xl leading-none text-brav-teal">01</span>
               <div>
                 <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Brāv One Training</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                <p className="font-[300] text-brav-on-dark text-brav-md leading-relaxed max-w-lg">
                   Play through virtual conflict scenarios and decide how to handle them. Top scorers are certified and entered into our database to help manage others&rsquo; conflicts.
                 </p>
               </div>
@@ -276,7 +276,7 @@ export default function HomePage() {
               <span className="font-[800] text-5xl leading-none text-brav-teal">02</span>
               <div>
                 <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Videochat Management</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                <p className="font-[300] text-brav-on-dark text-brav-md leading-relaxed max-w-lg">
                   Get matched with a Brāv One and discuss your conflict with all involved parties in a guided video session. Edigital masks let you participate without showing your face.
                 </p>
               </div>
@@ -291,7 +291,7 @@ export default function HomePage() {
               <span className="font-[800] text-5xl leading-none text-brav-teal">03</span>
               <div>
                 <h3 className="font-[800] text-white text-xl uppercase tracking-wide mb-1">Join the Discussion</h3>
-                <p className="font-[300] text-white/40 text-[15px] leading-relaxed max-w-lg">
+                <p className="font-[300] text-brav-on-dark text-brav-md leading-relaxed max-w-lg">
                   Upload videos of conflicts you&rsquo;ve witnessed or been part of, then vote and comment. Learn from real scenarios shared by the community.
                 </p>
               </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
       <section className="bg-brav-sand-light py-28 px-6">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-12">
           <div className="flex-1">
-            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal mb-4">Start today</p>
+            <p className="text-[11px] font-[800] tracking-[0.2em] uppercase text-brav-teal-ink mb-4">Start today</p>
             <h2 className="font-[800] text-brav-text leading-[1.05]"
               style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}>
               Ready to resolve?
@@ -322,13 +322,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-3 md:pb-1">
             <Link
               href="/brav-ones"
-              className="px-8 py-4 bg-brav-teal text-white font-[800] text-[11px] tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
+              className="px-8 py-4 bg-brav-teal text-brav-on-teal font-[800] text-sm tracking-[0.18em] uppercase hover:bg-brav-teal-dark transition-colors"
             >
               Become a Brāv One
             </Link>
             <Link
               href="/session"
-              className="px-8 py-4 border border-brav-sand-mid text-brav-text font-[800] text-[11px] tracking-[0.18em] uppercase hover:border-brav-teal hover:text-brav-teal transition-colors bg-white"
+              className="px-8 py-4 border border-brav-sand-mid text-brav-text font-[800] text-sm tracking-[0.18em] uppercase hover:border-brav-teal hover:text-brav-teal-ink transition-colors bg-white"
             >
               Book a Session
             </Link>

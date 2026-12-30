@@ -122,7 +122,7 @@ export default function AboutPage() {
               WebkitTextFillColor: "transparent",
             }}>Technology Paradox.</span>
           </h1>
-          <p className="font-[300] text-white/50 text-xl leading-relaxed max-w-2xl">
+          <p className="font-[300] text-brav-on-dark text-xl leading-relaxed max-w-2xl">
             Often heralded for its speed, we use tech to help our users{" "}
             <span className="text-white font-[800]">slow down, listen, think</span>
             {" "}— and ultimately reach successful conflict resolution.
@@ -135,7 +135,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div>
             <p className="font-[300] text-brav-text text-lg leading-[1.9]">
-              <span className="font-[800] text-brav-teal">Brāv</span> trains anyone in conflict management strategy. These Brāv Ones in turn help manage the conflicts of others through our face-to-face online chat platform, instant messaging and more.
+              <span className="font-[800] text-brav-teal-ink">Brāv</span> trains anyone in conflict management strategy. These Brāv Ones in turn help manage the conflicts of others through our face-to-face online chat platform, instant messaging and more.
             </p>
             <p className="font-[300] text-brav-muted text-lg leading-[1.9] mt-5">
               Conflict managers — unknown to all parties, called Brāv Ones — are ordinary people trained through our virtual games to manage issues amongst others. Together with a Brāv One, parties discuss disputed issues, consider alternatives, and reach a consensual agreement.
@@ -163,7 +163,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-px w-8 bg-brav-teal" />
-            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Leadership</span>
+            <span className="text-brav-teal-ink text-[11px] font-[800] tracking-[0.2em] uppercase">Leadership</span>
           </div>
           <h2 className="font-[800] text-brav-text mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Meet Our Team
@@ -175,13 +175,13 @@ export default function AboutPage() {
               <div key={person.name} className="bg-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8">
                 <div>
                   <h3 className="font-[800] text-brav-text text-lg leading-tight">{person.name}</h3>
-                  <p className="text-brav-teal text-[11px] font-[800] uppercase tracking-[0.15em] mt-1">{person.title}</p>
+                  <p className="text-brav-teal-ink text-[11px] font-[800] uppercase tracking-[0.15em] mt-1">{person.title}</p>
                   {person.linkedin && (
                     <a
                       href={person.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 mt-4 text-[11px] font-[800] uppercase tracking-widest text-brav-muted hover:text-brav-teal transition-colors"
+                      className="inline-flex items-center gap-1.5 mt-4 text-[11px] font-[800] uppercase tracking-widest text-brav-muted hover:text-brav-teal-ink transition-colors"
                     >
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -200,7 +200,7 @@ export default function AboutPage() {
             {seniorTeam.map((person) => (
               <div key={person.name} className="bg-white px-6 py-5">
                 <p className="font-[800] text-brav-text text-sm leading-tight">{person.name}</p>
-                <p className="text-brav-teal text-[11px] font-[800] uppercase tracking-widest mt-1">{person.title}</p>
+                <p className="text-brav-teal-ink text-[11px] font-[800] uppercase tracking-widest mt-1">{person.title}</p>
               </div>
             ))}
           </div>
@@ -266,7 +266,7 @@ export default function AboutPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-[800] text-sm text-white leading-tight truncate">{person.name}</p>
-                  <p className="text-[11px] text-white/40 truncate">{person.title}</p>
+                  <p className="text-[11px] text-brav-on-dark truncate">{person.title}</p>
                 </div>
               </div>
             ))}

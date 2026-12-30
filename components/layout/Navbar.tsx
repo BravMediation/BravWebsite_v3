@@ -37,29 +37,29 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2">
             <Link
               href="/brav-ones"
-              className="px-4 py-2 bg-brav-teal text-white text-xs font-bold tracking-widest uppercase hover:bg-brav-teal-dark transition-colors"
+              className="px-4 py-2 bg-brav-teal text-brav-on-teal text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-bold tracking-widest uppercase hover:bg-brav-teal-dark transition-colors"
             >
               Become a Brāv One
             </Link>
             <Link
               href="/session"
-              className="px-4 py-2 border border-white/40 text-white text-xs font-bold tracking-widest uppercase hover:bg-white/10 transition-colors"
+              className="px-4 py-2 border border-white/40 text-white text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-bold tracking-widest uppercase hover:bg-white/10 transition-colors"
             >
               Schedule a Session
             </Link>
             {session ? (
               <button
                 onClick={() => signOut({ callbackUrl: "/" })}
-                className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors"
+                className="px-4 py-2 text-brav-on-dark-strong text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-bold tracking-widest uppercase hover:text-white transition-colors"
               >
                 Logout
               </button>
             ) : (
               <>
-                <Link href="/signup" className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors">
+                <Link href="/signup" className="px-4 py-2 text-brav-on-dark-strong text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-bold tracking-widest uppercase hover:text-white transition-colors">
                   Signup
                 </Link>
-                <Link href="/login" className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors">
+                <Link href="/login" className="px-4 py-2 text-brav-on-dark-strong text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-bold tracking-widest uppercase hover:text-white transition-colors">
                   Login
                 </Link>
               </>
@@ -84,7 +84,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-white/60 text-xs font-semibold tracking-widest uppercase hover:text-white transition-colors"
+              className="text-brav-on-dark text-brav-sm lg:text-sm leading-4 lg:leading-4 whitespace-nowrap font-semibold tracking-widest uppercase hover:text-white transition-colors"
             >
               {item.label}
             </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-white/75 text-sm font-semibold tracking-wide hover:text-brav-teal transition-colors"
+              className="text-brav-on-dark text-base font-semibold tracking-wide hover:text-brav-teal transition-colors"
               onClick={() => setMobileOpen(false)}
             >
               {item.label}
@@ -112,14 +112,14 @@ export default function Navbar() {
             {session ? (
               <button
                 onClick={() => { setMobileOpen(false); signOut({ callbackUrl: "/" }); }}
-                className="text-white/50 text-sm font-semibold hover:text-white transition-colors"
+                className="text-brav-on-dark text-base font-semibold hover:text-white transition-colors"
               >
                 Logout
               </button>
             ) : (
               <>
-                <Link href="/signup" className="text-white/50 text-sm font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Signup</Link>
-                <Link href="/login" className="text-white/50 text-sm font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Login</Link>
+                <Link href="/signup" className="text-brav-on-dark text-base font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Signup</Link>
+                <Link href="/login" className="text-brav-on-dark text-base font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Login</Link>
               </>
             )}
           </div>

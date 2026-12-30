@@ -15,7 +15,7 @@ export default async function LoginPage({
   return (
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
-        <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Brāv</span>
+        <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Brāv</span>
         <h1 className="text-2xl font-extrabold text-brav-text uppercase tracking-wide mt-1">
           Welcome Back
         </h1>
@@ -25,7 +25,7 @@ export default async function LoginPage({
       </div>
 
       {registered && (
-        <div className="bg-brav-teal/10 border border-brav-teal/30 px-4 py-3 mb-6 text-brav-teal text-sm font-semibold">
+        <div className="bg-brav-teal/10 border border-brav-teal/30 px-4 py-3 mb-6 text-brav-teal-ink text-sm font-semibold">
           Account created! You can now sign in.
         </div>
       )}
@@ -36,7 +36,7 @@ export default async function LoginPage({
 
       <p className="text-center text-brav-muted text-sm mt-6">
         Don&apos;t have an account?{" "}
-        <a href="/signup" className="text-brav-teal font-semibold hover:underline">
+        <a href="/signup" className="text-brav-teal-ink font-semibold hover:underline">
           Sign up
         </a>
       </p>

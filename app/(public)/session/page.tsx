@@ -104,20 +104,20 @@ export default function SessionPage() {
             <h1 className="text-3xl md:text-5xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Match with a <span className="text-brav-teal">Brāv One</span>
             </h1>
-            <p className="text-white/55 text-lg leading-relaxed">
+            <p className="text-brav-on-dark text-lg leading-relaxed">
               Get guided to{" "}
               <strong className="text-white">successful conflict management</strong> — face to face, online, with a trained and neutral third party.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/login"
-                className="px-6 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+                className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
               >
                 Schedule a Session
               </Link>
               <Link
                 href="/brav-ones"
-                className="px-6 py-3 border border-white/25 text-white/70 text-xs font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+                className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
               >
                 What is a Brāv One?
               </Link>
@@ -145,14 +145,14 @@ export default function SessionPage() {
       {/* Three Pillars */}
       <section className="bg-brav-sand-light py-16 px-6 border-b border-brav-sand-mid">
         <div className="max-w-5xl mx-auto">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Why Brāv</span>
+          <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Why Brāv</span>
           <h2 className="text-2xl font-extrabold uppercase tracking-widest text-brav-text mt-1 mb-10">
             How It Works
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {pillars.map((p, i) => (
               <div key={i} className="flex flex-col gap-4 p-6 bg-white border border-brav-sand-mid">
-                <div className="w-10 h-10 flex items-center justify-center bg-brav-teal/10 text-brav-teal">
+                <div className="w-10 h-10 flex items-center justify-center bg-brav-teal/10 text-brav-teal-ink">
                   {p.icon}
                 </div>
                 <p className="text-brav-text text-base leading-relaxed">{p.text}</p>
@@ -165,7 +165,7 @@ export default function SessionPage() {
       {/* Session Types */}
       <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-5xl mx-auto">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Session Types</span>
+          <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Session Types</span>
           <h2 className="text-2xl font-extrabold uppercase tracking-widest text-brav-text mt-1 mb-10">
             Choose Your Plan
           </h2>
@@ -174,7 +174,7 @@ export default function SessionPage() {
               <div key={s.label} className="flex flex-col border border-brav-sand-mid bg-white">
                 <div className="p-7 flex flex-col gap-4 flex-1">
                   <div className="h-[140px]">
-                    <span className="text-brav-teal text-[10px] font-bold uppercase tracking-widest">{s.tag}</span>
+                    <span className="text-brav-teal-ink text-[10px] font-bold uppercase tracking-widest">{s.tag}</span>
                     <h3 className="text-xl font-extrabold text-brav-text uppercase tracking-wide mt-0.5">
                       {s.label}
                     </h3>
@@ -191,7 +191,7 @@ export default function SessionPage() {
                   <ul className="flex flex-col gap-2.5 flex-1">
                     {s.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5">
-                        <span className="text-brav-teal mt-0.5 flex-shrink-0">
+                        <span className="text-brav-teal-ink mt-0.5 flex-shrink-0">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
@@ -205,13 +205,13 @@ export default function SessionPage() {
                     <div className="flex gap-3 mt-2">
                       <Link
                         href="/login"
-                        className="flex-1 text-center px-4 py-2.5 border border-brav-sand-mid text-brav-text text-xs font-bold uppercase tracking-widest hover:border-brav-teal hover:text-brav-teal transition-colors"
+                        className="flex-1 text-center px-2 py-2.5 border border-brav-sand-mid text-brav-text text-sm font-bold uppercase tracking-widest hover:border-brav-teal hover:text-brav-teal-ink transition-colors"
                       >
                         Free Trial
                       </Link>
                       <Link
                         href="/login"
-                        className="flex-1 text-center px-4 py-2.5 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+                        className="flex-1 text-center px-2 py-2.5 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
                       >
                         Buy It
                       </Link>
@@ -219,7 +219,7 @@ export default function SessionPage() {
                   ) : (
                     <Link
                       href="/contact"
-                      className="block text-center px-5 py-2.5 bg-brav-navy text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-navy-deep transition-colors mt-2"
+                      className="block text-center px-5 py-2.5 bg-brav-navy text-white text-sm font-bold uppercase tracking-widest hover:bg-brav-navy-deep transition-colors mt-2"
                     >
                       Learn More
                     </Link>
@@ -239,13 +239,13 @@ export default function SessionPage() {
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Not sure which session type is right?
             </h2>
-            <p className="text-white/45 text-base mt-2 max-w-md">
+            <p className="text-brav-on-dark text-base mt-2 max-w-md">
               Reach out to the Brāv team — we can help you decide which option best fits your situation.
             </p>
           </div>
           <Link
             href="/contact"
-            className="flex-shrink-0 px-8 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+            className="flex-shrink-0 px-8 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
           >
             Contact Us
           </Link>

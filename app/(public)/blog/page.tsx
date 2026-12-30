@@ -26,7 +26,7 @@ function formatDate(date: Date) {
 
 function CategoryBadge({ label }: { label: string }) {
   return (
-    <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal border border-brav-teal/40 bg-brav-teal/8">
+    <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal-ink border border-brav-teal/40 bg-brav-teal/8">
       {label}
     </span>
   );
@@ -85,7 +85,7 @@ export default async function BlogPage({
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
             Insights on Conflict &amp; Resolution
           </h1>
-          <p className="text-white/50 text-lg max-w-xl leading-relaxed">
+          <p className="text-brav-on-dark text-lg max-w-xl leading-relaxed">
             Perspectives, stories, and research from the Brāv community — on managing conflict, building peace, and empowering people.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default async function BlogPage({
       {featured && (
         <section className="bg-brav-sand-light py-16 px-6 border-b border-brav-sand-mid">
           <div className="max-w-5xl mx-auto">
-            <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Featured</span>
+            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Featured</span>
             <article className="mt-4 flex flex-col md:flex-row gap-0 border border-brav-sand-mid bg-white hover:border-brav-teal/40 transition-colors group">
               <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
               <div className="md:w-72 flex-shrink-0 bg-brav-navy flex items-center justify-center min-h-[180px]">
@@ -123,7 +123,7 @@ export default async function BlogPage({
                     {[featured.author.firstName, featured.author.lastName].filter(Boolean).join(" ") || "Brāv Editorial"}
                   </span>
                 </div>
-                <h2 className="text-xl md:text-2xl font-extrabold text-brav-text leading-snug group-hover:text-brav-teal transition-colors">
+                <h2 className="text-xl md:text-2xl font-extrabold text-brav-text leading-snug group-hover:text-brav-teal-ink transition-colors">
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
@@ -131,7 +131,7 @@ export default async function BlogPage({
                 )}
                 <Link
                   href={`/blog/${featured.slug}`}
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brav-teal hover:text-brav-teal-dark transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brav-teal-ink hover:text-brav-text transition-colors"
                 >
                   Read Full Article <span>→</span>
                 </Link>
@@ -146,7 +146,7 @@ export default async function BlogPage({
         <div className="max-w-5xl mx-auto">
           <div className="flex items-baseline justify-between mb-8">
             <h2 className="text-xs font-bold uppercase tracking-widest text-brav-muted">
-              All Articles <span className="text-brav-teal ml-1">{articles.length}</span>
+              All Articles <span className="text-brav-teal-ink ml-1">{articles.length}</span>
             </h2>
           </div>
 
@@ -163,7 +163,7 @@ export default async function BlogPage({
                     <div className="h-1 bg-brav-teal w-0 group-hover:w-full transition-all duration-300" />
                     <div className="p-6 flex flex-col gap-3 flex-1">
                       <CategoryBadge label={categoryLabels[article.category]} />
-                      <h3 className="text-brav-text font-bold text-base leading-snug group-hover:text-brav-teal transition-colors">
+                      <h3 className="text-brav-text font-bold text-base leading-snug group-hover:text-brav-teal-ink transition-colors">
                         {article.title}
                       </h3>
                       {article.excerpt && (
@@ -194,20 +194,20 @@ export default async function BlogPage({
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Have a Story to Share?
             </h2>
-            <p className="text-white/45 text-base mt-2 max-w-md">
+            <p className="text-brav-on-dark text-base mt-2 max-w-md">
               Brāv is built by its community. If you have a conflict resolution story, insight, or perspective — we want to hear it.
             </p>
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/contact"
-              className="px-6 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
             >
               Contact Us
             </Link>
             <Link
               href="/discussion"
-              className="px-6 py-3 border border-white/25 text-white/70 text-xs font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
             >
               Enter Discussion
             </Link>

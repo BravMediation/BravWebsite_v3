@@ -74,13 +74,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal border border-brav-teal/40 bg-brav-teal/8">
               {categoryLabels[article.category] ?? article.category}
             </span>
-            <span className="text-white/40 text-xs">{date}</span>
+            <span className="text-brav-on-dark-subtle text-xs">{date}</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
             {article.title}
           </h1>
           {article.excerpt && (
-            <p className="text-white/55 text-lg leading-relaxed">{article.excerpt}</p>
+            <p className="text-brav-on-dark text-lg leading-relaxed">{article.excerpt}</p>
           )}
           <div className="flex items-center gap-3 mt-6 pt-6 border-t border-white/10">
             <div className="w-9 h-9 rounded-full bg-brav-teal/20 flex items-center justify-center text-brav-teal font-bold text-sm">
@@ -88,7 +88,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
             <div>
               <p className="text-white text-sm font-semibold">{author}</p>
-              <p className="text-white/40 text-xs">Author</p>
+              <p className="text-brav-on-dark-subtle text-xs">Author</p>
             </div>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 ol: ({ children }) => <ol className="mb-5 flex flex-col gap-2 pl-2 list-decimal list-inside">{children}</ol>,
                 li: ({ children }) => (
                   <li className="flex items-start gap-3 text-brav-text text-base leading-relaxed">
-                    <span className="text-brav-teal mt-1 flex-shrink-0">
+                    <span className="text-brav-teal-ink mt-1 flex-shrink-0">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </li>
                 ),
                 blockquote: ({ children }) => <blockquote className="border-l-4 border-brav-teal pl-5 my-5 text-brav-muted italic">{children}</blockquote>,
-                a: ({ href, children }) => <a href={href} className="text-brav-teal hover:underline">{children}</a>,
+                a: ({ href, children }) => <a href={href} className="text-brav-teal-ink hover:underline">{children}</a>,
                 hr: () => <hr className="my-8 border-brav-sand-mid" />,
               }}
             >
@@ -136,20 +136,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Ready to Resolve a Conflict?
             </h2>
-            <p className="text-white/45 text-base mt-2 max-w-md">
+            <p className="text-brav-on-dark text-base mt-2 max-w-md">
               Schedule a session with a Brāv One or become one yourself.
             </p>
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/session"
-              className="px-6 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
             >
               Book a Session
             </Link>
             <Link
               href="/brav-ones"
-              className="px-6 py-3 border border-white/25 text-white/70 text-xs font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
             >
               Become a Brāv One
             </Link>

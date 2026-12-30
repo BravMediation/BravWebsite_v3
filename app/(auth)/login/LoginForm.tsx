@@ -57,7 +57,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           <label className="text-brav-text text-xs font-bold uppercase tracking-widest">
             Password
           </label>
-          <a href="/reset-password" className="text-brav-teal text-xs hover:underline">
+          <a href="/reset-password" className="text-brav-teal-ink text-xs hover:underline">
             Forgot password?
           </a>
         </div>
@@ -73,7 +73,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 px-8 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="mt-2 px-8 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {pending ? "Signing In..." : "Sign In"}
       </button>

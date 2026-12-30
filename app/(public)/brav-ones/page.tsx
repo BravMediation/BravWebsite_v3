@@ -69,19 +69,19 @@ export default function BravOnePage() {
               Become a<br />
               <span className="text-brav-teal">Brāv One</span>
             </h1>
-            <p className="text-white/55 text-lg leading-relaxed max-w-md">
+            <p className="text-brav-on-dark text-lg leading-relaxed max-w-md">
               Manage sessions by providing helpful, unbiased guidance to all parties during online conflict management sessions.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/signup"
-                className="px-7 py-3 bg-brav-teal text-white font-bold text-sm uppercase tracking-wider hover:bg-brav-teal-dark transition-colors"
+                className="px-7 py-3 bg-brav-teal text-brav-on-teal font-bold text-brav-md uppercase tracking-wider hover:bg-brav-teal-dark transition-colors"
               >
                 Sign Up
               </Link>
               <Link
                 href="/about"
-                className="px-7 py-3 border border-white/25 text-white/75 font-bold text-sm uppercase tracking-wider hover:border-white hover:text-white transition-colors"
+                className="px-7 py-3 border border-white/25 text-brav-on-dark-strong font-bold text-brav-md uppercase tracking-wider hover:border-white hover:text-white transition-colors"
               >
                 Learn More
               </Link>
@@ -89,11 +89,11 @@ export default function BravOnePage() {
           </div>
           <div className="flex justify-center">
             <Image
-              src="/img/brav-head.png"
+              src="/img/lion_icon_grey.png"
               alt="Brāv One"
               width={380}
-              height={340}
-              className="object-contain drop-shadow-2xl"
+              height={374}
+              className="object-contain brightness-0 invert drop-shadow-2xl"
               style={{ height: "auto" }}
               priority
             />
@@ -105,7 +105,7 @@ export default function BravOnePage() {
       <section className="bg-brav-sand-light py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Why it matters</span>
+            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Why it matters</span>
             <h2 className="text-3xl font-extrabold text-brav-text mt-2">
               Our world is plagued with unnecessary conflict
             </h2>
@@ -141,7 +141,7 @@ export default function BravOnePage() {
                 <span className="text-brav-teal text-2xl font-extrabold leading-none flex-shrink-0">{b.number}</span>
                 <div>
                   <h3 className="text-white font-bold text-base uppercase tracking-wide mb-2">{b.title}</h3>
-                  <p className="text-white/50 text-base leading-relaxed">{b.body}</p>
+                  <p className="text-brav-on-dark text-base leading-relaxed">{b.body}</p>
                 </div>
               </div>
             ))}
@@ -153,7 +153,7 @@ export default function BravOnePage() {
       <section className="bg-brav-sand py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">How it works</span>
+            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">How it works</span>
             <h2 className="text-3xl font-extrabold text-brav-text mt-2">
               Three steps to certification
             </h2>
@@ -163,7 +163,7 @@ export default function BravOnePage() {
               <div key={s.step} className={`flex flex-col md:flex-row gap-0 border border-brav-sand-mid ${i > 0 ? "border-t-0" : ""}`}>
                 <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
                 <div className="flex-1 p-8 bg-white">
-                  <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">{s.step}</span>
+                  <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">{s.step}</span>
                   <h3 className="text-lg font-extrabold text-brav-text uppercase tracking-wide mt-1 mb-2">{s.title}</h3>
                   <p className="text-brav-muted text-base leading-relaxed">{s.body}</p>
                 </div>
@@ -180,12 +180,12 @@ export default function BravOnePage() {
           <h2 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide">
             Start your training now
           </h2>
-          <p className="text-white/50 text-base max-w-md leading-relaxed">
+          <p className="text-brav-on-dark text-base max-w-md leading-relaxed">
             Play the emotion-matching training game. Complete it to begin your path toward Brāv One certification.
           </p>
           <Link
             href="/brav-ones/game"
-            className="px-10 py-4 bg-brav-teal text-white font-bold text-sm uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+            className="px-10 py-4 bg-brav-teal text-brav-on-teal font-bold text-brav-md uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
           >
             Begin Training Game
           </Link>
