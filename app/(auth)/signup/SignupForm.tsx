@@ -28,6 +28,12 @@ export default function SignupForm() {
 
   return (
     <form action={action} className="flex flex-col gap-4">
+      {state.formError && (
+        <div role="alert" className="bg-red-50 border border-red-200 px-4 py-3 text-red-600 text-sm">
+          {state.formError}
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
           <label className={labelClass}>First Name</label>

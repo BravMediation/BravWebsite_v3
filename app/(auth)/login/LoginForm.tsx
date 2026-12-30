@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { SERVICE_ERROR } from "@/lib/messages";
 
 export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   const router = useRouter();
@@ -24,7 +25,8 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
     setPending(false);
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      // Anything other than CredentialsSignin means the check itself failed (e.g. database down)
+      setError(result.error === "CredentialsSignin" ? "Invalid email or password." : SERVICE_ERROR);
     } else {
       router.push(callbackUrl ?? "/");
       router.refresh();
