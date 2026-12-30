@@ -11,7 +11,7 @@ Brāv trains anyone in conflict management strategy. Certified **Brāv Ones** th
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript 5 |
 | Styling | Tailwind CSS 4 |
-| Database | PostgreSQL (Supabase) |
+| Database | PostgreSQL (Neon) |
 | ORM | Prisma 7 |
 | Auth | Auth.js v5 (next-auth beta) + Credentials provider |
 | Storage | AWS S3 |
@@ -88,7 +88,7 @@ All colors are defined as CSS custom properties in `app/globals.css` and exposed
 ### Prerequisites
 
 - Node.js 20+
-- PostgreSQL database (Supabase recommended)
+- PostgreSQL database (Neon project `brav_website_dev`)
 
 ### 1. Install dependencies
 

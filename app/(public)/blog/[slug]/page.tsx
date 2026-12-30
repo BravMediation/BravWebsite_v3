@@ -15,13 +15,11 @@ const categoryLabels: Record<string, string> = {
 };
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
-function authorName(author: { firstName: string | null; lastName: string | null; username: string }) {
-  return author.firstName && author.lastName
-    ? `${author.firstName} ${author.lastName}`
-    : author.username;
+function authorName(author: { firstName: string | null; lastName: string | null }) {
+  return [author.firstName, author.lastName].filter(Boolean).join(" ") || "Brāv Editorial";
 }
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
@@ -45,7 +43,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const article = await prisma.article.findUnique({
     where: { slug },
-    include: { author: { select: { firstName: true, lastName: true, username: true } } },
+    include: { author: { select: { firstName: true, lastName: true } } },
   });
 
   if (!article || article.status !== "PUBLISHED") notFound();

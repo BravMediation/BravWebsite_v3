@@ -19,7 +19,7 @@ const categoryLabels: Record<string, string> = {
 };
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
 // ─── Components ──────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ export default async function BlogPage({
 }: {
   searchParams: Promise<{ category?: string }>;
 }) {
-  const FEATURED_AUTHOR_ID = "cmo244no00000tjj67sla4eea";
+  const FEATURED_AUTHOR_USERNAME = "brav-editorial";
 
   const { category } = await searchParams;
 
@@ -48,9 +48,9 @@ export default async function BlogPage({
     // Most recent published article from the designated author (only when no category filter)
     !category
       ? prisma.article.findFirst({
-          where: { status: "PUBLISHED", authorId: FEATURED_AUTHOR_ID },
+          where: { status: "PUBLISHED", author: { username: FEATURED_AUTHOR_USERNAME } },
           orderBy: { publishedAt: "desc" },
-          include: { author: { select: { firstName: true, lastName: true, username: true } } },
+          include: { author: { select: { firstName: true, lastName: true } } },
         })
       : Promise.resolve(null),
     prisma.article.findMany({
@@ -59,7 +59,7 @@ export default async function BlogPage({
         ...(category ? { category: category as any } : {}),
       },
       orderBy: { publishedAt: "desc" },
-      include: { author: { select: { firstName: true, lastName: true, username: true } } },
+      include: { author: { select: { firstName: true, lastName: true } } },
     }),
   ]);
 
@@ -120,9 +120,7 @@ export default async function BlogPage({
                     {featured.publishedAt ? formatDate(featured.publishedAt) : formatDate(featured.createdAt)}
                   </span>
                   <span className="text-brav-muted text-xs">
-                    {featured.author.firstName && featured.author.lastName
-                      ? `${featured.author.firstName} ${featured.author.lastName}`
-                      : featured.author.username}
+                    {[featured.author.firstName, featured.author.lastName].filter(Boolean).join(" ") || "Brāv Editorial"}
                   </span>
                 </div>
                 <h2 className="text-xl md:text-2xl font-extrabold text-brav-text leading-snug group-hover:text-brav-teal transition-colors">
@@ -176,9 +174,7 @@ export default async function BlogPage({
                           {article.publishedAt ? formatDate(article.publishedAt) : formatDate(article.createdAt)}
                         </span>
                         <span className="text-brav-muted text-xs">
-                          {article.author.firstName && article.author.lastName
-                            ? `${article.author.firstName} ${article.author.lastName}`
-                            : article.author.username}
+                          {[article.author.firstName, article.author.lastName].filter(Boolean).join(" ") || "Brāv Editorial"}
                         </span>
                       </div>
                     </div>
