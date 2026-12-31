@@ -14,7 +14,7 @@ export default function SignupPage() {
           Create an Account
         </h1>
         <p className="text-brav-muted text-sm mt-2">
-          Join the Brāv community — resolve conflicts, build peace.
+          Join the Brāv community — manage conflicts, build peace.
         </p>
       </div>
 

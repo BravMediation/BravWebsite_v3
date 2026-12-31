@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { articleImages } from "@/lib/content/articleImages";
 import { prisma } from "@/lib/prisma";
 import ReactMarkdown from "react-markdown";
 
@@ -50,6 +52,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const date = article.publishedAt ? formatDate(article.publishedAt) : formatDate(article.createdAt);
   const author = authorName(article.author);
+  const image = articleImages[slug];
 
   return (
     <>
@@ -97,6 +100,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Article Body */}
       <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-3xl mx-auto">
+          {image && (
+            <Image src={image.src} alt={image.alt} width={1600} height={900} sizes="(min-width: 768px) 48rem, 100vw" className="w-full h-auto" priority />
+          )}
           <div className="bg-white border border-brav-sand-mid p-8 md:p-12">
             <ReactMarkdown
               components={{
@@ -134,7 +140,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div>
             <p className="type-eyebrow mb-2">Take Action</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
-              Ready to Resolve a Conflict?
+              Ready to Manage a Conflict?
             </h2>
             <p className="text-brav-on-dark text-base mt-2 max-w-md">
               Schedule a session with a Brāv One or become one yourself.

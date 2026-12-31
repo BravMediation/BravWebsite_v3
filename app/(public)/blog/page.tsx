@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { articleImages } from "@/lib/content/articleImages";
 import { prisma } from "@/lib/prisma";
 import BlogFilter from "./BlogFilter";
 export const metadata: Metadata = {
   title: "Articles | Brāv",
-  description: "Insights, perspectives, and stories on conflict management, resolution, and community building from the Brāv team.",
+  description: "Insights, perspectives, and stories on conflict management and community building from the Brāv team.",
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -63,6 +65,7 @@ export default async function BlogPage({
     }),
   ]);
 
+  const featuredImage = featured && articleImages[featured.slug];
   const rest = featured ? articles.filter((a: (typeof articles)[number]) => a.id !== featured.id) : articles;
 
   return (
@@ -83,7 +86,7 @@ export default async function BlogPage({
             Brāv Articles
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
-            Insights on Conflict &amp; Resolution
+            Insights on Conflict Management
           </h1>
           <p className="text-brav-on-dark text-lg max-w-xl leading-relaxed">
             Perspectives, stories, and research from the Brāv community — on managing conflict, building peace, and empowering people.
@@ -103,15 +106,19 @@ export default async function BlogPage({
             <span className="type-eyebrow">Featured</span>
             <article className="mt-4 flex flex-col md:flex-row gap-0 border border-brav-sand-mid bg-white hover:border-brav-teal/40 transition-colors group">
               <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
-              <div className="md:w-72 flex-shrink-0 bg-brav-navy flex items-center justify-center min-h-[180px]">
-                <div className="flex flex-col items-center gap-3 opacity-30">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" />
-                  </svg>
-                  <span className="text-white text-xs tracking-widest uppercase">Article Image</span>
-                </div>
+              <div className="relative md:w-96 flex-shrink-0 bg-brav-navy flex items-center justify-center min-h-56">
+                {featuredImage ? (
+                  <Image src={featuredImage.src} alt={featuredImage.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" priority />
+                ) : (
+                  <div className="flex flex-col items-center gap-3 opacity-30">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <path d="M21 15l-5-5L5 21" />
+                    </svg>
+                    <span className="text-white text-xs tracking-widest uppercase">Article Image</span>
+                  </div>
+                )}
               </div>
               <div className="flex-1 p-8 md:p-10 flex flex-col gap-4 justify-center">
                 <div className="flex items-center gap-3 flex-wrap">
@@ -195,7 +202,7 @@ export default async function BlogPage({
               Have a Story to Share?
             </h2>
             <p className="text-brav-on-dark text-base mt-2 max-w-md">
-              Brāv is built by its community. If you have a conflict resolution story, insight, or perspective — we want to hear it.
+              Brāv is built by its community. If you have a conflict management story, insight, or perspective — we want to hear it.
             </p>
           </div>
           <div className="flex gap-3 flex-shrink-0">
