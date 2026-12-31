@@ -1,0 +1,12 @@
+/* Lion Gold: royal navy, gold, cream */
+:root {
+  --brav-navy:        #14213d;  /* dark sections, body text, button text */
+  --brav-navy-deep:   #0c1426;  /* deepest dark sections */
+  --brav-teal:        #f2b33d;  /* accent: buttons, highlights */
+  --brav-teal-dark:   #d9982a;  /* accent hover */
+  --brav-teal-ink:    #8a5300;  /* accent text and links on light backgrounds */
+  --brav-sand:        #fdfaf4;  /* page background */
+  --brav-sand-light:  #f7efdf;  /* tinted sections */
+  --brav-sand-mid:    #e6d7b5;  /* borders, dividers */
+  --brav-muted:       #5c6270;  /* secondary text */
+}

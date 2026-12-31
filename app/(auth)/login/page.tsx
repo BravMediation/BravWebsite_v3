@@ -15,7 +15,7 @@ export default async function LoginPage({
   return (
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
-        <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Brāv</span>
+        <span className="type-eyebrow">Brāv</span>
         <h1 className="text-2xl font-extrabold text-brav-text uppercase tracking-wide mt-1">
           Welcome Back
         </h1>

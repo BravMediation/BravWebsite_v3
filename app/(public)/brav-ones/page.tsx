@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Icon from "@/components/ui/Icon";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -7,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 const problems = [
-  { icon: "/img/tie_icon.png", label: "Workplace Bullying", w: 55 },
-  { icon: "/img/house_icon.png", label: "Violence at Home", w: 100 },
-  { icon: "/img/apple_icon.png", label: "Bullying in Schools", w: 80 },
-  { icon: "/img/sign_icon.png", label: "Violence on the Streets", w: 100 },
+  { icon: "/img/tie_icon.png", label: "Workplace Bullying" },
+  { icon: "/img/house_icon.png", label: "Violence at Home" },
+  { icon: "/img/apple_icon.png", label: "Bullying in Schools" },
+  { icon: "/img/sign_icon.png", label: "Violence on the Streets" },
 ];
 
 const benefits = [
@@ -62,7 +63,7 @@ export default function BravOnePage() {
         <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full bg-brav-teal/8 blur-[120px] pointer-events-none" />
         <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-6">
-            <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase">
+            <span className="type-eyebrow inline-block">
               Training &amp; Certification
             </span>
             <h1 className="text-4xl md:text-5xl font-extrabold text-white uppercase tracking-wide leading-tight">
@@ -75,13 +76,13 @@ export default function BravOnePage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/signup"
-                className="px-7 py-3 bg-brav-teal text-brav-on-teal font-bold text-brav-md uppercase tracking-wider hover:bg-brav-teal-dark transition-colors"
+                className="btn btn-primary"
               >
                 Sign Up
               </Link>
               <Link
                 href="/about"
-                className="px-7 py-3 border border-white/25 text-brav-on-dark-strong font-bold text-brav-md uppercase tracking-wider hover:border-white hover:text-white transition-colors"
+                className="btn btn-outline"
               >
                 Learn More
               </Link>
@@ -105,7 +106,7 @@ export default function BravOnePage() {
       <section className="bg-brav-sand-light py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Why it matters</span>
+            <span className="type-eyebrow">Why it matters</span>
             <h2 className="text-3xl font-extrabold text-brav-text mt-2">
               Our world is plagued with unnecessary conflict
             </h2>
@@ -117,7 +118,7 @@ export default function BravOnePage() {
             {problems.map((p) => (
               <div key={p.label} className="flex flex-col items-center gap-4 p-6 bg-white border border-brav-sand-mid">
                 <div className="h-20 flex items-center justify-center">
-                  <Image src={p.icon} alt={p.label} width={64} height={64} className="object-contain brightness-0 opacity-40" style={{ width: "auto", height: "auto", maxWidth: "3.5rem", maxHeight: "3.5rem" }} />
+                  <Icon src={p.icon} />
                 </div>
                 <p className="text-xs font-bold text-brav-text uppercase tracking-widest text-center">{p.label}</p>
               </div>
@@ -130,7 +131,7 @@ export default function BravOnePage() {
       <section className="bg-brav-navy-deep py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">How you help</span>
+            <span className="type-eyebrow">How you help</span>
             <h2 className="text-3xl font-extrabold text-white mt-2">
               The benefits of becoming a Brāv One
             </h2>
@@ -153,7 +154,7 @@ export default function BravOnePage() {
       <section className="bg-brav-sand py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="mb-12 text-center">
-            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">How it works</span>
+            <span className="type-eyebrow">How it works</span>
             <h2 className="text-3xl font-extrabold text-brav-text mt-2">
               Three steps to certification
             </h2>
@@ -163,7 +164,7 @@ export default function BravOnePage() {
               <div key={s.step} className={`flex flex-col md:flex-row gap-0 border border-brav-sand-mid ${i > 0 ? "border-t-0" : ""}`}>
                 <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
                 <div className="flex-1 p-8 bg-white">
-                  <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">{s.step}</span>
+                  <span className="type-eyebrow">{s.step}</span>
                   <h3 className="text-lg font-extrabold text-brav-text uppercase tracking-wide mt-1 mb-2">{s.title}</h3>
                   <p className="text-brav-muted text-base leading-relaxed">{s.body}</p>
                 </div>
@@ -176,7 +177,7 @@ export default function BravOnePage() {
       {/* ── CTA ──────────────────────────────────────────────────── */}
       <section className="bg-brav-navy py-20 px-6">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-          <span className="text-brav-teal text-xs font-bold tracking-widest uppercase">Ready?</span>
+          <span className="type-eyebrow">Ready?</span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide">
             Start your training now
           </h2>
@@ -185,7 +186,7 @@ export default function BravOnePage() {
           </p>
           <Link
             href="/brav-ones/game"
-            className="px-10 py-4 bg-brav-teal text-brav-on-teal font-bold text-brav-md uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+            className="btn btn-primary"
           >
             Begin Training Game
           </Link>

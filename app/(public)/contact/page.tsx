@@ -65,7 +65,7 @@ export default function ContactPage() {
         />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brav-teal/8 blur-[80px] pointer-events-none" />
         <div className="relative max-w-5xl mx-auto">
-          <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">
+          <span className="type-eyebrow inline-block mb-4">
             Get in Touch
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
@@ -88,7 +88,7 @@ export default function ContactPage() {
           {/* Left — info */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase mb-3">Direct Contact</p>
+              <p className="type-label mb-3">Direct Contact</p>
               <a
                 href="mailto:info@brav.org"
                 className="flex items-center gap-3 text-brav-text font-semibold text-base hover:text-brav-teal-ink transition-colors"
@@ -104,7 +104,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <p className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase mb-3">Reason for Contact</p>
+              <p className="type-label mb-3">Reason for Contact</p>
               <div className="flex flex-col gap-2">
                 {contactReasons.map(({ icon, label }) => (
                   <div key={label} className="flex items-center gap-3 text-brav-muted text-sm">
@@ -116,7 +116,7 @@ export default function ContactPage() {
             </div>
 
             <div className="border-t border-brav-sand-mid pt-6">
-              <p className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase mb-3">Quick Links</p>
+              <p className="type-label mb-3">Quick Links</p>
               <div className="flex flex-col gap-2">
                 <Link href="/session" className="text-brav-muted text-sm hover:text-brav-teal-ink transition-colors">
                   → Book a Session
@@ -189,7 +189,7 @@ export default function ContactPage() {
                   <p className="text-brav-muted text-xs">We typically respond within 1–2 business days.</p>
                   <button
                     type="submit"
-                    className="px-8 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors flex-shrink-0"
+                    className="btn btn-primary flex-shrink-0"
                   >
                     Send Message
                   </button>
@@ -205,7 +205,7 @@ export default function ContactPage() {
       <section className="bg-brav-navy-deep py-16 px-6">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-2">Already Know What You Need?</p>
+            <p className="type-eyebrow mb-2">Already Know What You Need?</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Skip the Form
             </h2>
@@ -216,13 +216,13 @@ export default function ContactPage() {
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/session"
-              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="btn btn-primary"
             >
               Book a Session
             </Link>
             <Link
               href="/brav-ones"
-              className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="btn btn-outline"
             >
               Become a Brāv One
             </Link>

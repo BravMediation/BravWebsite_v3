@@ -74,7 +74,7 @@ export default function SignupForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 px-8 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="btn btn-primary mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {pending ? "Creating Account..." : "Create Account"}
       </button>

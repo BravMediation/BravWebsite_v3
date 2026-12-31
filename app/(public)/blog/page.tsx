@@ -79,7 +79,7 @@ export default async function BlogPage({
         />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-brav-teal/8 blur-[80px] pointer-events-none" />
         <div className="relative max-w-5xl mx-auto">
-          <span className="inline-block text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">
+          <span className="type-eyebrow inline-block mb-4">
             Brāv Articles
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white uppercase tracking-wide mb-4 leading-tight">
@@ -100,7 +100,7 @@ export default async function BlogPage({
       {featured && (
         <section className="bg-brav-sand-light py-16 px-6 border-b border-brav-sand-mid">
           <div className="max-w-5xl mx-auto">
-            <span className="text-brav-teal-ink text-xs font-bold tracking-widest uppercase">Featured</span>
+            <span className="type-eyebrow">Featured</span>
             <article className="mt-4 flex flex-col md:flex-row gap-0 border border-brav-sand-mid bg-white hover:border-brav-teal/40 transition-colors group">
               <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
               <div className="md:w-72 flex-shrink-0 bg-brav-navy flex items-center justify-center min-h-[180px]">
@@ -190,7 +190,7 @@ export default async function BlogPage({
       <section className="bg-brav-navy-deep py-16 px-6">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-2">Join the Conversation</p>
+            <p className="type-eyebrow mb-2">Join the Conversation</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Have a Story to Share?
             </h2>
@@ -201,13 +201,13 @@ export default async function BlogPage({
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/contact"
-              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="btn btn-primary"
             >
               Contact Us
             </Link>
             <Link
               href="/discussion"
-              className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="btn btn-outline"
             >
               Enter Discussion
             </Link>

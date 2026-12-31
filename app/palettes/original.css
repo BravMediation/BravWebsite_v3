@@ -1,0 +1,12 @@
+/* Original: near-black and electric cyan */
+:root {
+  --brav-navy:        #12101e;  /* dark sections, body text, button text */
+  --brav-navy-deep:   #080611;  /* deepest dark sections */
+  --brav-teal:        #2cb9f1;  /* accent: buttons, highlights */
+  --brav-teal-dark:   #0e92c7;  /* accent hover */
+  --brav-teal-ink:    #0a6e99;  /* accent text and links on light backgrounds */
+  --brav-sand:        #f5fbfe;  /* page background */
+  --brav-sand-light:  #e8f6fc;  /* tinted sections */
+  --brav-sand-mid:    #c2e8f8;  /* borders, dividers */
+  --brav-muted:       #426b7b;  /* secondary text */
+}

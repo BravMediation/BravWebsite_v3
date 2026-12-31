@@ -2,13 +2,10 @@
 
 import { useState } from "react";
 
-interface FaqItem {
-  q: string;
-  a: string;
-}
+import type { FaqItem } from "@/lib/content/faq";
 
 interface Props {
-  heading: string;
+  heading?: string;
   items: FaqItem[];
 }
 
@@ -17,9 +14,7 @@ export default function FaqAccordion({ heading, items }: Props) {
 
   return (
     <div>
-      <h2 className="text-xs font-bold tracking-widest uppercase text-brav-teal-ink mb-4">
-        {heading}
-      </h2>
+      {heading && <h2 className="type-eyebrow mb-4">{heading}</h2>}
 
       <div className="flex flex-col">
         {items.map((item, i) => (

@@ -32,7 +32,7 @@ export default function YouTubePlayer({ videoId }: { videoId: string }) {
   }, []);
 
   return (
-    <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
+    <div className="relative w-full aspect-video">
       <iframe
         ref={iframeRef}
         className="absolute inset-0 w-full h-full"

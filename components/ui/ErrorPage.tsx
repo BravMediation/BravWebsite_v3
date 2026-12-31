@@ -25,14 +25,14 @@ export default function ErrorPage({ kind = "error" }: { kind?: keyof typeof cont
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="btn btn-primary"
             >
               Try Again
             </button>
           )}
           <Link
             href="/"
-            className="px-6 py-3 border border-brav-sand-mid text-brav-text text-sm font-bold uppercase tracking-widest hover:border-brav-teal hover:text-brav-teal-ink transition-colors"
+            className="btn btn-outline"
           >
             Back to Home
           </Link>

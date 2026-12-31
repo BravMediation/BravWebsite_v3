@@ -1,0 +1,12 @@
+/* Calm Harbor: deep navy, soft aqua, warm sand */
+:root {
+  --brav-navy:        #10243e;  /* dark sections, body text, button text */
+  --brav-navy-deep:   #0a182b;  /* deepest dark sections */
+  --brav-teal:        #4fc3d9;  /* accent: buttons, highlights */
+  --brav-teal-dark:   #34a9c0;  /* accent hover */
+  --brav-teal-ink:    #0b6478;  /* accent text and links on light backgrounds */
+  --brav-sand:        #fbf9f5;  /* page background */
+  --brav-sand-light:  #f1ece2;  /* tinted sections */
+  --brav-sand-mid:    #d9d0bf;  /* borders, dividers */
+  --brav-muted:       #55616e;  /* secondary text */
+}

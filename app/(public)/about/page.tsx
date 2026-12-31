@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PeaceQuote from "@/components/sections/PeaceQuote";
 
 export const metadata: Metadata = {
   title: "About | Brāv",
@@ -111,7 +112,7 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-brav-teal" />
-            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Our Mission</span>
+            <span className="type-eyebrow">Our Mission</span>
           </div>
           <h1 className="font-[800] text-white leading-[1.04] tracking-tight mb-6"
             style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}>
@@ -158,12 +159,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <PeaceQuote />
+
       {/* ── Leadership ────────────────────────────────────────────────── */}
       <section className="bg-white py-20 px-6 border-y border-brav-sand-mid">
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-px w-8 bg-brav-teal" />
-            <span className="text-brav-teal-ink text-[11px] font-[800] tracking-[0.2em] uppercase">Leadership</span>
+            <span className="type-eyebrow">Leadership</span>
           </div>
           <h2 className="font-[800] text-brav-text mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Meet Our Team
@@ -175,7 +178,7 @@ export default function AboutPage() {
               <div key={person.name} className="bg-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8">
                 <div>
                   <h3 className="font-[800] text-brav-text text-lg leading-tight">{person.name}</h3>
-                  <p className="text-brav-teal-ink text-[11px] font-[800] uppercase tracking-[0.15em] mt-1">{person.title}</p>
+                  <p className="type-label mt-1">{person.title}</p>
                   {person.linkedin && (
                     <a
                       href={person.linkedin}
@@ -200,7 +203,7 @@ export default function AboutPage() {
             {seniorTeam.map((person) => (
               <div key={person.name} className="bg-white px-6 py-5">
                 <p className="font-[800] text-brav-text text-sm leading-tight">{person.name}</p>
-                <p className="text-brav-teal-ink text-[11px] font-[800] uppercase tracking-widest mt-1">{person.title}</p>
+                <p className="type-label mt-1">{person.title}</p>
               </div>
             ))}
           </div>
@@ -212,7 +215,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-px w-8 bg-brav-teal" />
-            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Extended Team</span>
+            <span className="type-eyebrow">Extended Team</span>
           </div>
           <h2 className="font-[800] text-white mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Consultants &amp; Ambassadors
@@ -231,7 +234,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <p className="font-[800] text-sm text-white leading-tight">{person.name}</p>
-                  <p className="text-[11px] text-brav-teal font-[800] uppercase tracking-widest mt-1">{person.title}</p>
+                  <p className="type-label mt-1">{person.title}</p>
                 </div>
               </div>
             ))}
@@ -244,7 +247,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <div className="flex items-center gap-3 mb-3">
             <div className="h-px w-8 bg-brav-teal" />
-            <span className="text-brav-teal text-[11px] font-[800] tracking-[0.2em] uppercase">Our People</span>
+            <span className="type-eyebrow">Our People</span>
           </div>
           <h2 className="font-[800] text-white mb-12" style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)" }}>
             Our Team

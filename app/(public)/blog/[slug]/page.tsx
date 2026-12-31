@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section className="bg-brav-navy-deep py-16 px-6">
         <div className="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-2">Take Action</p>
+            <p className="type-eyebrow mb-2">Take Action</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
               Ready to Resolve a Conflict?
             </h2>
@@ -143,13 +143,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="flex gap-3 flex-shrink-0">
             <Link
               href="/session"
-              className="px-6 py-3 bg-brav-teal text-brav-on-teal text-sm font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              className="btn btn-primary"
             >
               Book a Session
             </Link>
             <Link
               href="/brav-ones"
-              className="px-6 py-3 border border-white/25 text-brav-on-dark-strong text-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="btn btn-outline"
             >
               Become a Brāv One
             </Link>
