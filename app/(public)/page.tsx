@@ -137,11 +137,11 @@ export default function HomePage() {
       </Section>
 
       {/* ── How it works ──────────────────────────────────────────────── */}
-      <Section tone="navy">
+      <Section tone="navy" width="wide">
         <SectionHeader eyebrow="How it works" title="From conflict to agreement in three steps" />
-        <div className="grid lg:grid-cols-2 gap-14 items-center mt-14">
+        <div className="grid lg:grid-cols-[1fr_2fr] gap-14 items-center mt-14">
           <StepList steps={steps} />
-          <YouTubePlayer videoId="CtjDCjkiYjQ" />
+          <YouTubePlayer videoId="CtjDCjkiYjQ" shape="4096 / 2160" />
         </div>
         <Link href="/how-it-works" className="type-link mt-10">See how it works <span aria-hidden>→</span></Link>
       </Section>
