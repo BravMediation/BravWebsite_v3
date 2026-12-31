@@ -5,125 +5,58 @@ import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import { useState } from "react";
 
-const secondaryNav = [
-  { label: "ABOUT", href: "/about" },
-  { label: "DISCUSSIONS", href: "/discussion" },
+const navItems = [
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
-  { label: "ARTICLES", href: "/blog" },
-  { label: "CONTACT", href: "/contact" },
-  { label: "STORE", href: "/store" },
+  { label: "Articles", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const { data: session } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const links = (
+    <>
+      {navItems.map((item) => (
+        <Link key={item.href} href={item.href} className="type-nav" onClick={() => setMobileOpen(false)}>
+          {item.label}
+        </Link>
+      ))}
+      {/* Only signed-in people see this; it is their only way to sign out. */}
+      {session && (
+        <button className="type-nav text-left" onClick={() => signOut({ callbackUrl: "/" })}>
+          Logout
+        </button>
+      )}
+    </>
+  );
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-brav-navy">
-      {/* ── Primary row ─────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex-shrink-0">
-            <Image
-              src="/img/brav-logo.png"
-              alt="Brāv"
-              width={110}
-              height={44}
-              className="object-contain py-1"
-            />
-          </Link>
+      <div className="max-w-7xl mx-auto px-6 h-(--nav-height) flex items-center justify-between">
+        <Link href="/" className="flex-shrink-0" onClick={() => setMobileOpen(false)}>
+          <Image src="/img/brav-logo.png" alt="Brāv" width={110} height={44} className="object-contain py-1" />
+        </Link>
 
-          {/* Desktop primary actions */}
-          <div className="hidden md:flex items-center gap-2">
-            <Link
-              href="/brav-ones"
-              className="px-4 py-2 bg-brav-teal text-white text-xs font-bold tracking-widest uppercase hover:bg-brav-teal-dark transition-colors"
-            >
-              Become a Brāv One
-            </Link>
-            <Link
-              href="/session"
-              className="px-4 py-2 border border-white/40 text-white text-xs font-bold tracking-widest uppercase hover:bg-white/10 transition-colors"
-            >
-              Schedule a Session
-            </Link>
-            {session ? (
-              <button
-                onClick={() => signOut({ callbackUrl: "/" })}
-                className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors"
-              >
-                Logout
-              </button>
-            ) : (
-              <>
-                <Link href="/signup" className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors">
-                  Signup
-                </Link>
-                <Link href="/login" className="px-4 py-2 text-white/70 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors">
-                  Login
-                </Link>
-              </>
-            )}
-          </div>
+        <div className="hidden lg:flex items-center gap-8">{links}</div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden flex flex-col gap-1.5 p-2 text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "opacity-0" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-          </button>
-        </div>
-
-        {/* ── Secondary nav row (desktop) ─────────────────────── */}
-        <div className="hidden md:flex items-center gap-7 border-t border-white/10 py-2">
-          {secondaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-white/60 text-xs font-semibold tracking-widest uppercase hover:text-white transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        <button
+          className="lg:hidden flex flex-col gap-1.5 p-2"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+        >
+          <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-white transition-all ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+        </button>
       </div>
 
-      {/* ── Mobile menu ─────────────────────────────────────────── */}
       {mobileOpen && (
-        <div className="md:hidden bg-brav-navy-deep border-t border-white/10 px-6 py-5 flex flex-col gap-4">
-          {[...secondaryNav,
-            { label: "Become a Brāv One", href: "/brav-ones" },
-            { label: "Schedule a Session", href: "/session" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-white/75 text-sm font-semibold tracking-wide hover:text-brav-teal transition-colors"
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="border-t border-white/10 pt-4 flex gap-4">
-            {session ? (
-              <button
-                onClick={() => { setMobileOpen(false); signOut({ callbackUrl: "/" }); }}
-                className="text-white/50 text-sm font-semibold hover:text-white transition-colors"
-              >
-                Logout
-              </button>
-            ) : (
-              <>
-                <Link href="/signup" className="text-white/50 text-sm font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Signup</Link>
-                <Link href="/login" className="text-white/50 text-sm font-semibold hover:text-white transition-colors" onClick={() => setMobileOpen(false)}>Login</Link>
-              </>
-            )}
-          </div>
-        </div>
+        <div className="lg:hidden bg-brav-navy-deep border-t border-white/10 px-6 py-5 flex flex-col gap-4">{links}</div>
       )}
     </nav>
   );

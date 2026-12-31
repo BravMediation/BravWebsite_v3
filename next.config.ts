@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Schedule a Session now lives on Pricing. Temporary, so the page can return with real booking.
+  redirects: async () => [{ source: "/session", destination: "/pricing", permanent: false }],
 };
 
 export default nextConfig;

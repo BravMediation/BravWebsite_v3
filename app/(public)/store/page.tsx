@@ -11,7 +11,7 @@ export default function StorePage() {
     <section className="min-h-[calc(100vh-10rem)] flex items-center justify-center px-6 bg-brav-sand">
       <div className="text-center max-w-md">
         <Image src="/img/brav-logo.png" alt="Brāv" width={100} height={40} className="object-contain mx-auto mb-8 brightness-0" />
-        <span className="inline-block px-4 py-1.5 bg-brav-sand-light border border-brav-sand-mid text-brav-teal text-[10px] font-[800] uppercase tracking-[0.2em] mb-8">
+        <span className="inline-block px-4 py-1.5 bg-brav-sand-light border border-brav-sand-mid text-brav-teal-ink text-[10px] font-[800] uppercase tracking-[0.2em] mb-8">
           Coming Soon
         </span>
         <h1 className="font-[800] text-brav-text leading-tight mb-4"
@@ -23,7 +23,7 @@ export default function StorePage() {
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal hover:gap-3 transition-all"
+          className="inline-flex items-center gap-2 text-[11px] font-[800] uppercase tracking-widest text-brav-teal-ink hover:gap-3 transition-all"
         >
           Back to Home <span aria-hidden>→</span>
         </Link>

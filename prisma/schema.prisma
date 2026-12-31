@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -9,7 +6,7 @@ datasource db {
   provider = "postgresql"
 }
 
-// ─── Auth.js required models ────────────────────────────────────────────────
+// ─── Auth.js required models ─────────────────────────────────────────────────
 
 model Account {
   id                String  @id @default(cuid())
@@ -47,28 +44,235 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-// ─── Application models ──────────────────────────────────────────────────────
+// ─── Role (reference table — seeded, not edited via UI) ──────────────────────
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique  // ADMIN | BRAV_ONE | CLIENT_ORG | INDIVIDUAL
+  label       String            // e.g. "Brāv One"
+  description String?
+  isSystem    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  users User[]
+}
+
+// ─── User ────────────────────────────────────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
-  username      String    @unique
-  email         String    @unique
-  firstName     String?
-  lastName      String?
-  emailVerified DateTime?
-  password      String?   // hashed, null for OAuth users
-  image         String?
-  createdAt     DateTime  @default(now())
+  id        String  @id @default(cuid())
+  email     String  @unique
+  username  String  @unique
+  firstName String
+  lastName  String
+  password     String?
+  phone        String?
+  bio          String?   @db.Text
+  timezone     String?
+  image        String?
+  dateOfBirth  DateTime?
+  isActive     Boolean   @default(true)
 
-  accounts Account[]
-  sessions Session[]
-  posts    Post[]
-  votes    Vote[]
-  articles Article[]  // articles authored by this user
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   passwordResetToken   String?   @unique
   passwordResetExpires DateTime?
+
+  roleId Int
+  role   Role @relation(fields: [roleId], references: [id])
+
+  // Auth.js
+  accounts Account[]
+  sessions Session[]
+
+  // Role-specific profiles
+  bravOneProfile   BravOneProfile?
+  clientOrgProfile ClientOrgProfile?
+
+  // Mediator org
+  ownedMediatorOrg       MediatorOrg?
+  mediatorOrgMemberships MediatorOrgMember[]
+
+  // Client org
+  ownedClientOrg       ClientOrg?
+  clientOrgMemberships ClientOrgMember[]
+
+  // Cases & sessions
+  cases           Case[]             @relation("CreatedCases")
+  clientSessions  MediationSession[] @relation("ClientSessions")
+  bravOneSessions MediationSession[] @relation("BravOneSessions")
+
+  // BravWebsite content
+  posts    Post[]
+  votes    Vote[]
+  articles Article[]
 }
+
+// ─── Brāv One profile ────────────────────────────────────────────────────────
+
+enum BravOneStatus {
+  PENDING    // signed up, not yet trained
+  IN_REVIEW  // training done, awaiting admin approval
+  APPROVED   // certified Brāv One
+  REJECTED   // application rejected by admin during review
+  REVOKED    // certification removed by admin after approval
+}
+
+model BravOneProfile {
+  id          String        @id @default(cuid())
+  userId      String        @unique
+  status      BravOneStatus @default(PENDING)
+  bio         String?       @db.Text
+  experience  String?
+  specialties String[]
+  languages   String[]
+  hourlyRate  Float?
+  autoAccept  Boolean       @default(false)
+
+  // Certification pipeline
+  trainingCompletedAt DateTime?
+  reviewSubmittedAt   DateTime?
+  approvedAt          DateTime?
+  approvedById        String?
+  revocationReason    String?
+  revokedAt           DateTime?
+  revokedById         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Client Org profile ──────────────────────────────────────────────────────
+
+model ClientOrgProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  organizationName String
+  organizationSize String?
+  industry         String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Mediator Org ─────────────────────────────────────────────────────────────
+
+enum OrgRole {
+  OWNER
+  MEMBER
+}
+
+model MediatorOrg {
+  id        String   @id @default(cuid())
+  name      String
+  ownerId   String   @unique
+  createdAt DateTime @default(now())
+
+  owner   User                @relation(fields: [ownerId], references: [id])
+  members MediatorOrgMember[]
+}
+
+model MediatorOrgMember {
+  id      String  @id @default(cuid())
+  orgId   String
+  userId  String
+  orgRole OrgRole @default(MEMBER)
+
+  org  MediatorOrg @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, userId])
+}
+
+// ─── Client Org ──────────────────────────────────────────────────────────────
+
+model ClientOrg {
+  id        String   @id @default(cuid())
+  name      String
+  adminId   String   @unique
+  createdAt DateTime @default(now())
+
+  admin   User              @relation(fields: [adminId], references: [id])
+  members ClientOrgMember[]
+}
+
+model ClientOrgMember {
+  id     String @id @default(cuid())
+  orgId  String
+  userId String
+
+  org  ClientOrg @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, userId])
+}
+
+// ─── Cases ───────────────────────────────────────────────────────────────────
+
+enum CaseStatus {
+  OPEN          // created, no sessions yet
+  IN_PROGRESS   // has at least one active/scheduled session
+  RESOLVED      // conflict resolved, agreement reached
+  CLOSED        // closed without resolution
+}
+
+model Case {
+  id          String     @id @default(cuid())
+  title       String
+  description String?    @db.Text
+  status      CaseStatus @default(OPEN)
+  parties     String[]   // emails of other parties involved
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  creatorId   String
+  creator     User @relation("CreatedCases", fields: [creatorId], references: [id])
+
+  sessions    MediationSession[]
+}
+
+// ─── Mediation Sessions ───────────────────────────────────────────────────────
+
+enum SessionStatus {
+  PENDING    // waiting for Brāv One to accept
+  ACCEPTED   // Brāv One accepted, pending scheduling
+  SCHEDULED  // date/time confirmed
+  ACTIVE     // session in progress
+  COMPLETED  // session ended
+  CANCELLED  // cancelled by either party
+  REJECTED   // Brāv One declined
+}
+
+model MediationSession {
+  id           String        @id @default(cuid())
+  title        String
+  description  String?       @db.Text
+  status       SessionStatus @default(PENDING)
+  durationMins Int           @default(120) // minimum 2 hours
+  scheduledAt  DateTime?
+  startedAt    DateTime?
+  endedAt      DateTime?
+  notes        String?       @db.Text
+  parties      String[]      // other parties' emails
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  caseId    String
+  case      Case  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  clientId  String
+  client    User  @relation("ClientSessions", fields: [clientId], references: [id])
+
+  bravOneId String?
+  bravOne   User?  @relation("BravOneSessions", fields: [bravOneId], references: [id])
+}
+
+// ─── BravWebsite — Discussion posts ──────────────────────────────────────────
 
 enum PostType {
   MESSAGE
@@ -80,7 +284,7 @@ model Post {
   id        String   @id @default(cuid())
   type      PostType
   content   String?  @db.Text
-  fileUrl   String?  // S3 URL for media posts
+  fileUrl   String?
   createdAt DateTime @default(now())
 
   authorId String
@@ -109,6 +313,8 @@ model Vote {
   @@unique([userId, pollOptionId])
 }
 
+// ─── BravWebsite — Articles ───────────────────────────────────────────────────
+
 enum ArticleCategory {
   CONFLICT_MANAGEMENT
   COMMUNITY
@@ -130,11 +336,40 @@ model Article {
   content     String          @db.Text
   category    ArticleCategory @default(CONFLICT_MANAGEMENT)
   status      ArticleStatus   @default(DRAFT)
-  fileUrl     String?         // uploaded document (PDF/doc)
-  authorId    String          // FK → User.id (required)
+  /// Takes the featured spot on the Articles page. If several are set, the newest wins.
+  isFeatured  Boolean         @default(false)
+  fileUrl     String?
+  authorId    String
   publishedAt DateTime?
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
-  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  image  ArticleImage?
+}
+
+/// The picture itself, kept apart from Article so listing articles never loads it.
+/// Replace an image by deleting its row and adding a new one: the id is part of a cached address.
+model ArticleImage {
+  id        String   @id @default(cuid())
+  articleId Int      @unique
+  data      Bytes
+  mimeType  String
+  alt       String
+  createdAt DateTime @default(now())
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+}
+
+/// A message from the contact form. emailedAt stays empty if the email could not be sent.
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  topic     String
+  message   String    @db.Text
+  emailedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
 }

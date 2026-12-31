@@ -2,13 +2,10 @@
 
 import { useState } from "react";
 
-interface FaqItem {
-  q: string;
-  a: string;
-}
+import type { FaqItem } from "@/lib/content/faq";
 
 interface Props {
-  heading: string;
+  heading?: string;
   items: FaqItem[];
 }
 
@@ -17,9 +14,7 @@ export default function FaqAccordion({ heading, items }: Props) {
 
   return (
     <div>
-      <h2 className="text-xs font-bold tracking-widest uppercase text-brav-teal mb-4">
-        {heading}
-      </h2>
+      {heading && <h2 className="type-eyebrow mb-4">{heading}</h2>}
 
       <div className="flex flex-col">
         {items.map((item, i) => (
@@ -31,10 +26,10 @@ export default function FaqAccordion({ heading, items }: Props) {
             >
               <span className="text-base font-semibold text-brav-text leading-snug">{item.q}</span>
               <span
-                className={`flex-shrink-0 w-5 h-5 rounded-full border border-brav-teal flex items-center justify-center transition-transform ${open === i ? "rotate-45" : ""}`}
+                className={`flex-shrink-0 w-5 h-5 rounded-full border border-brav-teal-ink flex items-center justify-center transition-transform ${open === i ? "rotate-45" : ""}`}
               >
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M5 1v8M1 5h8" stroke="var(--brav-teal)" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M5 1v8M1 5h8" stroke="var(--brav-teal-ink)" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </span>
             </button>

@@ -1,0 +1,12 @@
+/* Quiet Forest: deep green, sage mint, soft white */
+:root {
+  --brav-navy:        #12302b;  /* dark sections, body text, button text */
+  --brav-navy-deep:   #0a1f1b;  /* deepest dark sections */
+  --brav-teal:        #7fd1ae;  /* accent: buttons, highlights */
+  --brav-teal-dark:   #5fb592;  /* accent hover */
+  --brav-teal-ink:    #1f6b52;  /* accent text and links on light backgrounds */
+  --brav-sand:        #f8faf6;  /* page background */
+  --brav-sand-light:  #e9f1ea;  /* tinted sections */
+  --brav-sand-mid:    #cbdccf;  /* borders, dividers */
+  --brav-muted:       #526560;  /* secondary text */
+}

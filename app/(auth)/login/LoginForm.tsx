@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { SERVICE_ERROR } from "@/lib/messages";
 
 export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   const router = useRouter();
@@ -24,7 +25,8 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
     setPending(false);
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      // Anything other than CredentialsSignin means the check itself failed (e.g. database down)
+      setError(result.error === "CredentialsSignin" ? "Invalid email or password." : SERVICE_ERROR);
     } else {
       router.push(callbackUrl ?? "/");
       router.refresh();
@@ -57,7 +59,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           <label className="text-brav-text text-xs font-bold uppercase tracking-widest">
             Password
           </label>
-          <a href="/reset-password" className="text-brav-teal text-xs hover:underline">
+          <a href="/reset-password" className="text-brav-teal-ink text-xs hover:underline">
             Forgot password?
           </a>
         </div>
@@ -73,7 +75,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 px-8 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="btn btn-primary mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {pending ? "Signing In..." : "Sign In"}
       </button>

@@ -1,29 +1,44 @@
 import Link from "next/link";
 import Image from "next/image";
+import { LINKEDIN_URL } from "@/lib/content/links";
+import SocialIcon, { type SocialIconName } from "@/components/ui/SocialIcon";
 
-const socialLinks = [
-  { href: "https://www.facebook.com/bravmove", src: "/img/facebook.png", alt: "Facebook" },
-  { href: "https://twitter.com/bravmovement", src: "/img/twitter.png", alt: "Twitter" },
-  { href: "https://www.linkedin.com/company/br%C4%81v/", src: "/img/linkedin.png", alt: "LinkedIn" },
-  { href: "https://www.youtube.com/user/bravmove", src: "/img/youtube.png", alt: "YouTube" },
-  { href: "https://www.instagram.com/bravmovement/", src: "/img/instagram.png", alt: "Instagram" },
+const socialLinks: { href: string; icon: SocialIconName; label: string }[] = [
+  { href: "https://www.facebook.com/bravmove", icon: "facebook", label: "Facebook" },
+  { href: "https://x.com/bravmovement", icon: "x", label: "X" },
+  { href: LINKEDIN_URL, icon: "linkedin", label: "LinkedIn" },
+  { href: "https://www.youtube.com/user/bravmove", icon: "youtube", label: "YouTube" },
+  { href: "https://www.instagram.com/bravmovement/", icon: "instagram", label: "Instagram" },
 ];
-const pressLogos = [
-  { src: "/img/logos/money.png", alt: "Money", href: "http://time.com/money/4572115/wear-hijab-work-afraid-civil-rights/" },
-  { src: "/img/logos/huffingtonpost.png", alt: "HuffPost", href: "http://huffingtonpost.com/entry/brāv-at-its-best_us_57888eb4e4b0e7c8734fc9a4" },
-  { src: "/img/logos/time.png", alt: "Time", href: "http://time.com" },
-  { src: "/img/logos/goodmen.png", alt: "Good Men Project", href: "https://goodmenproject.com/featured-content/a-brave-new-world-of-resolving-conflict-fiff/" },
-  { src: "/img/logos/yahoo1.png", alt: "Yahoo", href: "http://finance.yahoo.com/news/afraid-wear-hijab-130016074.html" },
-  { src: "/img/logos/forbes.png", alt: "Forbes", href: "https://www.forbes.com/sites/lisaroepe/2018/01/26/why-this-ericsson-executive-always-travels-with-her-amazon-echo-dot/#5096d8b0565e" },
-  { src: "/img/logos/thrive-global.png", alt: "Thrive Global", href: "https://journal.thriveglobal.com/15-examples-of-how-charitable-giving-helped-a-business-succeed-8cc723e2c3c3?gi=4a5a4bf140ab" },
-  { src: "/img/logos/hbr.png", alt: "Harvard Business Review", href: "https://hbr.org/2018/06/how-to-prove-yourself-after-a-promotion" },
-  { src: "/img/logos/fox_logo.png", alt: "Fox", href: "https://www.fox.com" },
-  { src: "/img/logos/us_news.png", alt: "US News", href: "https://www.usnews.com/education/best-graduate-schools/top-law-schools/articles/2018-04-30/how-to-identify-strong-dispute-resolution-law-programs" },
-  { src: "/img/logos/texus.gif", alt: "Texas Mediator Conference", href: "https://www.txmediator.org/conference/"},
-  // { src: "/img/logos/best-company.png", alt: "Best Company Expert Contributor", href: "https://bestcompany.com/online-legal-services" },
-  { src: "/img/logos/American college.png", alt: "American College", href: "http://www.acctm.org/pg27.cfm"},
-  // { src: "/img/logos/google.png", alt: "Google", href: "http://www.google.com"},
-  { src: "/img/logos/techForJustice.png", alt: "Tech for Justice", href: "https://www.techforjustice.org/"}
+
+const linkGroups = [
+  {
+    title: "Get Started",
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    title: "Get Involved",
+    links: [
+      { label: "Become a Brāv One", href: "/brav-ones" },
+      { label: "Discussions", href: "/discussion" },
+      { label: "Donate", href: "https://streamlabs.com/bravbrav" },
+      { label: "Sign Up", href: "/signup" },
+    ],
+  },
+  {
+    title: "Brāv",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Team", href: "/team" },
+      { label: "Articles", href: "/blog" },
+      { label: "Store", href: "/store" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -38,84 +53,45 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="md:col-span-4 flex flex-col gap-5">
-            <Image src="/img/brav-logo.png" alt="Brāv" width={120} height={48} className="object-contain" />
-            <p className="text-sm text-white/50 leading-relaxed max-w-xs">
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 max-w-xs">
+              <Image src="/img/brav-logo.png" alt="Brāv" width={120} height={48} className="object-contain" />
+              {/* <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a> */}
+              <a href="mailto:info@brav.org" className="text-sm text-brav-on-dark hover:text-white transition-colors">info@brav.org</a>
+            </div>
+            <p className="text-sm text-brav-on-dark leading-relaxed max-w-xs">
               We create a technology paradox: often heralded for its speed, we use tech to help our users slow down, listen, think, and ultimately have successful conflict management.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((s) => (
-                <a key={s.alt} href={s.href} target="_blank" rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center hover:bg-brav-teal transition-colors">
-                  <Image src={s.src} alt={s.alt} width={16} height={16} className="opacity-70 brightness-0 invert" />
+                <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full bg-white/8 text-brav-on-dark flex items-center justify-center hover:bg-brav-teal hover:text-brav-on-teal transition-colors">
+                  <SocialIcon name={s.icon} />
                 </a>
               ))}
             </div>
-            <div className="flex flex-col gap-1 text-sm text-white/35">
-              {/* <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a> */}
-              <a href="mailto:info@brav.org" className="hover:text-white transition-colors">info@brav.org</a>
-            </div>
           </div>
 
-          {/* Spacer */}
-          <div className="hidden md:block md:col-span-2" />
-
-          {/* Nav columns */}
-          <div className="md:col-span-3">
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Platform</p>
-            <ul className="flex flex-col gap-3">
-              {[
-                { label: "About", href: "/about" },
-                { label: "FAQ", href: "/faq" },
-                { label: "Articles", href: "/blog" },
-                { label: "Brāv Ones", href: "/brav-ones" },
-                { label: "Donate", href: "https://streamlabs.com/bravbrav" },
-              ].map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-sm text-white/50 hover:text-white transition-colors">{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-4">Services</p>
-            <ul className="flex flex-col gap-3">
-              {[
-                { label: "Sessions", href: "/session" },
-                { label: "Discussions", href: "/discussion" },
-                { label: "Store", href: "/store" },
-                { label: "Contact", href: "/contact" },
-              ].map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-sm text-white/50 hover:text-white transition-colors">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Press logos */}
-        <div className="mt-12 pt-8 border-t border-white/8">
-          <p className="text-[#2AADA0] text-xs font-bold tracking-widest uppercase mb-5">Featured In</p>
-          <div className="flex flex-wrap items-center gap-6">
-            {pressLogos.map((p) => (
-              <a key={p.alt} href={p.href} target="_blank" rel="noopener noreferrer">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  width={72}
-                  height={28}
-                  className="object-contain opacity-40 hover:opacity-80 transition-opacity brightness-0 invert"
-                />
-              </a>
+          {/* Link groups */}
+          <nav aria-label="Footer" className="md:col-span-8 lg:col-span-7 lg:col-start-6 grid grid-cols-1 sm:grid-cols-3 gap-10">
+            {linkGroups.map(({ title, links }) => (
+              <div key={title}>
+                <p className="type-label mb-4">{title}</p>
+                <ul className="flex flex-col gap-3">
+                  {links.map(({ label, href }) => (
+                    <li key={label}>
+                      <Link href={href} className="text-sm text-brav-on-dark hover:text-white transition-colors">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </div>
+          </nav>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-8 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p className="text-xs text-white/30">&copy; {year} Brāv. All Rights Reserved.</p>
-          <p className="text-xs text-white/20">
+          <p className="text-xs text-brav-on-dark-subtle">&copy; {year} Brāv. All Rights Reserved.</p>
+          <p className="text-xs text-brav-on-dark-subtle">
             Brāv is all inclusive regardless of social identity. Views of one do not necessarily suggest an endorsement by Brāv.
           </p>
         </div>

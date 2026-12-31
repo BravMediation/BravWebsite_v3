@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { SCHEDULE_URL } from "@/lib/content/links";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { liveArticles } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 import ReactMarkdown from "react-markdown";
 
@@ -15,21 +18,19 @@ const categoryLabels: Record<string, string> = {
 };
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
-function authorName(author: { firstName: string | null; lastName: string | null; username: string }) {
-  return author.firstName && author.lastName
-    ? `${author.firstName} ${author.lastName}`
-    : author.username;
+function authorName(author: { firstName: string | null; lastName: string | null }) {
+  return [author.firstName, author.lastName].filter(Boolean).join(" ") || "Brāv Editorial";
 }
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({
-    where: { slug },
+  const article = await prisma.article.findFirst({
+    where: { slug, ...liveArticles() },
     select: { title: true, excerpt: true },
   });
   if (!article) return { title: "Article Not Found | Brāv" };
@@ -43,15 +44,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({
-    where: { slug },
-    include: { author: { select: { firstName: true, lastName: true, username: true } } },
+  const article = await prisma.article.findFirst({
+    where: { slug, ...liveArticles() },
+    include: {
+      author: { select: { firstName: true, lastName: true } },
+      image: { select: { id: true, alt: true } },
+    },
   });
 
-  if (!article || article.status !== "PUBLISHED") notFound();
+  if (!article) notFound();
 
   const date = article.publishedAt ? formatDate(article.publishedAt) : formatDate(article.createdAt);
   const author = authorName(article.author);
+  const { image } = article;
 
   return (
     <>
@@ -76,13 +81,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal border border-brav-teal/40 bg-brav-teal/8">
               {categoryLabels[article.category] ?? article.category}
             </span>
-            <span className="text-white/40 text-xs">{date}</span>
+            <span className="text-brav-on-dark-subtle text-xs">{date}</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
             {article.title}
           </h1>
           {article.excerpt && (
-            <p className="text-white/55 text-lg leading-relaxed">{article.excerpt}</p>
+            <p className="text-brav-on-dark text-lg leading-relaxed">{article.excerpt}</p>
           )}
           <div className="flex items-center gap-3 mt-6 pt-6 border-t border-white/10">
             <div className="w-9 h-9 rounded-full bg-brav-teal/20 flex items-center justify-center text-brav-teal font-bold text-sm">
@@ -90,7 +95,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
             <div>
               <p className="text-white text-sm font-semibold">{author}</p>
-              <p className="text-white/40 text-xs">Author</p>
+              <p className="text-brav-on-dark-subtle text-xs">Author</p>
             </div>
           </div>
         </div>
@@ -99,6 +104,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {/* Article Body */}
       <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-3xl mx-auto">
+          {image && (
+            <Image src={`/api/article-images/${image.id}`} alt={image.alt} width={1600} height={900} sizes="(min-width: 768px) 48rem, 100vw" className="w-full h-auto" priority />
+          )}
           <div className="bg-white border border-brav-sand-mid p-8 md:p-12">
             <ReactMarkdown
               components={{
@@ -111,7 +119,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 ol: ({ children }) => <ol className="mb-5 flex flex-col gap-2 pl-2 list-decimal list-inside">{children}</ol>,
                 li: ({ children }) => (
                   <li className="flex items-start gap-3 text-brav-text text-base leading-relaxed">
-                    <span className="text-brav-teal mt-1 flex-shrink-0">
+                    <span className="text-brav-teal-ink mt-1 flex-shrink-0">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
@@ -120,7 +128,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </li>
                 ),
                 blockquote: ({ children }) => <blockquote className="border-l-4 border-brav-teal pl-5 my-5 text-brav-muted italic">{children}</blockquote>,
-                a: ({ href, children }) => <a href={href} className="text-brav-teal hover:underline">{children}</a>,
+                a: ({ href, children }) => <a href={href} className="text-brav-teal-ink hover:underline">{children}</a>,
                 hr: () => <hr className="my-8 border-brav-sand-mid" />,
               }}
             >
@@ -134,24 +142,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section className="bg-brav-navy-deep py-16 px-6">
         <div className="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-brav-teal text-xs font-bold tracking-widest uppercase mb-2">Take Action</p>
+            <p className="type-eyebrow mb-2">Take Action</p>
             <h2 className="text-2xl font-extrabold text-white uppercase tracking-wide leading-tight">
-              Ready to Resolve a Conflict?
+              Ready to Manage a Conflict?
             </h2>
-            <p className="text-white/45 text-base mt-2 max-w-md">
+            <p className="text-brav-on-dark text-base mt-2 max-w-md">
               Schedule a session with a Brāv One or become one yourself.
             </p>
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link
-              href="/session"
-              className="px-6 py-3 bg-brav-teal text-white text-xs font-bold uppercase tracking-widest hover:bg-brav-teal-dark transition-colors"
+              href={SCHEDULE_URL}
+              className="btn btn-primary"
             >
               Book a Session
             </Link>
             <Link
               href="/brav-ones"
-              className="px-6 py-3 border border-white/25 text-white/70 text-xs font-bold uppercase tracking-widest hover:border-white hover:text-white transition-colors"
+              className="btn btn-outline"
             >
               Become a Brāv One
             </Link>
