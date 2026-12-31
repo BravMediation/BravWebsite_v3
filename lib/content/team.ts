@@ -41,7 +41,7 @@ export const consultants: Person[] = [
 /** Interns and contributors, past and present. */
 export const contributors: Person[] = [
   { name: "Absar", title: "Finance Marketer", img: "/img/interns/absar.jpg" },
-  { name: "Alex", title: "Chat Developer", img: "/img/interns/Alex.jpg" },
+  { name: "Alex", title: "Chat Developer", img: "/img/interns/alex.jpg" },
   { name: "Tim", title: "Product Manager", img: "/img/interns/tim.jpg" },
   { name: "Amy", title: "Finance Marketer", img: "/img/interns/Amy.png" },
   { name: "Dheeraj", title: "Product Manager", img: "/img/interns/Dheeraj.jpg" },
