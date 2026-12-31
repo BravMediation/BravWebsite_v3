@@ -1,13 +1,45 @@
 import Link from "next/link";
 import Image from "next/image";
+import { LINKEDIN_URL } from "@/lib/content/links";
 import SocialIcon, { type SocialIconName } from "@/components/ui/SocialIcon";
 
 const socialLinks: { href: string; icon: SocialIconName; label: string }[] = [
   { href: "https://www.facebook.com/bravmove", icon: "facebook", label: "Facebook" },
   { href: "https://x.com/bravmovement", icon: "x", label: "X" },
-  { href: "https://www.linkedin.com/company/br%C4%81v/", icon: "linkedin", label: "LinkedIn" },
+  { href: LINKEDIN_URL, icon: "linkedin", label: "LinkedIn" },
   { href: "https://www.youtube.com/user/bravmove", icon: "youtube", label: "YouTube" },
   { href: "https://www.instagram.com/bravmovement/", icon: "instagram", label: "Instagram" },
+];
+
+const linkGroups = [
+  {
+    title: "Get Started",
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Schedule a Session", href: "/session" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    title: "Get Involved",
+    links: [
+      { label: "Become a Brāv One", href: "/brav-ones" },
+      { label: "Discussions", href: "/discussion" },
+      { label: "Donate", href: "https://streamlabs.com/bravbrav" },
+      { label: "Sign Up", href: "/signup" },
+    ],
+  },
+  {
+    title: "Brāv",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Team", href: "/team" },
+      { label: "Articles", href: "/blog" },
+      { label: "Store", href: "/store" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -22,7 +54,11 @@ export default function Footer() {
 
           {/* Brand column */}
           <div className="md:col-span-4 flex flex-col gap-5">
-            <Image src="/img/brav-logo.png" alt="Brāv" width={120} height={48} className="object-contain" />
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 max-w-xs">
+              <Image src="/img/brav-logo.png" alt="Brāv" width={120} height={48} className="object-contain" />
+              {/* <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a> */}
+              <a href="mailto:info@brav.org" className="text-sm text-brav-on-dark hover:text-white transition-colors">info@brav.org</a>
+            </div>
             <p className="text-sm text-brav-on-dark leading-relaxed max-w-xs">
               We create a technology paradox: often heralded for its speed, we use tech to help our users slow down, listen, think, and ultimately have successful conflict management.
             </p>
@@ -34,49 +70,23 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <div className="flex flex-col gap-1 text-sm text-brav-on-dark-subtle">
-              {/* <a href="tel:2345642728" className="hover:text-white transition-colors">(234) 564-BRĀV</a> */}
-              <a href="mailto:info@brav.org" className="hover:text-white transition-colors">info@brav.org</a>
-            </div>
           </div>
 
-          {/* Spacer */}
-          <div className="hidden md:block md:col-span-2" />
-
-          {/* Nav columns */}
-          <div className="md:col-span-3">
-            <p className="type-label mb-4">Platform</p>
-            <ul className="flex flex-col gap-3">
-              {[
-                { label: "About", href: "/about" },
-                { label: "Team", href: "/team" },
-                { label: "FAQ", href: "/faq" },
-                { label: "Articles", href: "/blog" },
-                { label: "Brāv Ones", href: "/brav-ones" },
-                { label: "Donate", href: "https://streamlabs.com/bravbrav" },
-              ].map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-sm text-brav-on-dark hover:text-white transition-colors">{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="type-label mb-4">Services</p>
-            <ul className="flex flex-col gap-3">
-              {[
-                { label: "Sessions", href: "/session" },
-                { label: "Discussions", href: "/discussion" },
-                { label: "Store", href: "/store" },
-                { label: "Contact", href: "/contact" },
-              ].map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-sm text-brav-on-dark hover:text-white transition-colors">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Link groups */}
+          <nav aria-label="Footer" className="md:col-span-8 lg:col-span-7 lg:col-start-6 grid grid-cols-1 sm:grid-cols-3 gap-10">
+            {linkGroups.map(({ title, links }) => (
+              <div key={title}>
+                <p className="type-label mb-4">{title}</p>
+                <ul className="flex flex-col gap-3">
+                  {links.map(({ label, href }) => (
+                    <li key={label}>
+                      <Link href={href} className="text-sm text-brav-on-dark hover:text-white transition-colors">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
         {/* Bottom bar */}

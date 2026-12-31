@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LINKEDIN_JOBS_URL } from "@/lib/content/links";
 import CallToAction from "@/components/sections/CallToAction";
 import PageHero from "@/components/sections/PageHero";
 import Card from "@/components/ui/Card";
@@ -74,11 +74,11 @@ export default function TeamPage() {
       </Section>
 
       <CallToAction
-        eyebrow="Get involved"
-        title="Want to help?"
-        lead="Train as a Brāv One and help others find common ground."
+        eyebrow="Careers"
+        title="Join our team"
+        lead="See our open roles on LinkedIn."
       >
-        <Link href="/brav-ones" className="btn btn-primary">Become a Brāv One</Link>
+        <a href={LINKEDIN_JOBS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Explore Careers</a>
       </CallToAction>
     </>
   );
