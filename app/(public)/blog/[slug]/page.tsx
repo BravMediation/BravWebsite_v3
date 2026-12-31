@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCHEDULE_URL } from "@/lib/content/links";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -151,7 +152,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link
-              href="/session"
+              href={SCHEDULE_URL}
               className="btn btn-primary"
             >
               Book a Session

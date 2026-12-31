@@ -19,7 +19,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Simple plans for people and groups"
-        lead="Every plan includes the same features. Pay annually to save, or go month to month."
+        lead="Choose a plan to schedule a session. Pay annually to save, or go month to month."
       />
 
       <Section tone="sand">

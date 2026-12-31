@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contactTopics } from "@/lib/content/contactTopics";
+import { SCHEDULE_URL } from "@/lib/content/links";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -116,7 +117,7 @@ export default function ContactPage() {
             <div className="border-t border-brav-sand-mid pt-6">
               <p className="type-label mb-3">Quick Links</p>
               <div className="flex flex-col gap-2">
-                <Link href="/session" className="text-brav-muted text-sm hover:text-brav-teal-ink transition-colors">
+                <Link href={SCHEDULE_URL} className="text-brav-muted text-sm hover:text-brav-teal-ink transition-colors">
                   → Book a Session
                 </Link>
                 <Link href="/brav-ones" className="text-brav-muted text-sm hover:text-brav-teal-ink transition-colors">
@@ -153,7 +154,7 @@ export default function ContactPage() {
           </div>
           <div className="flex gap-3 flex-shrink-0">
             <Link
-              href="/session"
+              href={SCHEDULE_URL}
               className="btn btn-primary"
             >
               Book a Session

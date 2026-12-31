@@ -16,8 +16,8 @@ export const plans: Plan[] = [
     monthlyPrice: "$20",
     description: "For individuals managing a conflict at home, at work or in daily life.",
     actions: [
-      { label: "Free Trial", href: "/login" },
-      { label: "Buy It", href: "/login" },
+      { label: "Free Trial", href: "/signup" },
+      { label: "Buy It", href: "/signup" },
     ],
   },
   {

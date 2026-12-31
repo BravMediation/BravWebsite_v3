@@ -9,6 +9,7 @@ import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import StepList from "@/components/ui/StepList";
 import YouTubePlayer from "@/components/ui/YouTubePlayer";
+import { SCHEDULE_URL } from "@/lib/content/links";
 import { steps } from "@/lib/content/steps";
 
 export const metadata: Metadata = {
@@ -76,7 +77,7 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/session" className="btn btn-primary">Schedule a Session</Link>
+              <Link href={SCHEDULE_URL} className="btn btn-primary">Schedule a Session</Link>
               <Link href="/brav-ones" className="btn btn-outline">Become a Brāv One</Link>
             </div>
             <a
@@ -173,7 +174,7 @@ export default function HomePage() {
         title="Ready to talk it out?"
         lead="Find peace through certified, human-centered conflict management."
       >
-        <Link href="/session" className="btn btn-primary">Schedule a Session</Link>
+        <Link href={SCHEDULE_URL} className="btn btn-primary">Schedule a Session</Link>
         <Link href="/brav-ones" className="btn btn-outline">Become a Brāv One</Link>
       </CallToAction>
     </>

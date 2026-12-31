@@ -17,7 +17,6 @@ const linkGroups = [
     links: [
       { label: "How It Works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Schedule a Session", href: "/session" },
       { label: "FAQ", href: "/faq" },
     ],
   },

@@ -7,6 +7,8 @@ import Card from "@/components/ui/Card";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import StepList from "@/components/ui/StepList";
+import YouTubePlayer from "@/components/ui/YouTubePlayer";
+import { SCHEDULE_URL } from "@/lib/content/links";
 import { CRISIS_HELP } from "@/lib/content/safety";
 import { steps } from "@/lib/content/steps";
 
@@ -18,16 +20,16 @@ export const metadata: Metadata = {
 
 const sessionMoments = [
   {
+    title: "Bring everyone involved",
+    body: "Whoever schedules makes sure everyone attends. We can help get someone to join, at an additional cost.",
+  },
+  {
     title: "Join from anywhere",
     body: "Take part by video from home, or wherever you feel most comfortable.",
   },
   {
     title: "Know who's who",
     body: "Your Brāv One wears a Brāv shirt, so you can always tell who is guiding the session.",
-  },
-  {
-    title: "Share as much as you like",
-    body: "Edigital masks mirror your expressions without showing your face.",
   },
   {
     title: "Look at new options",
@@ -44,7 +46,7 @@ const sessionMoments = [
 ];
 
 const bravOneDoes = [
-  "Stays neutral, with no connection to anyone in the session",
+  "Has no connection to anyone in the session",
   "Brings a fresh perspective to the conflict",
   "Helps each side work toward a realistic compromise",
   "Keeps what you share private",
@@ -71,10 +73,9 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow="How it works"
         title="A guided conversation, not a courtroom"
-        lead="Brāv brings everyone in a conflict together online, with a trained and neutral person to guide the way."
+        lead="Brāv brings everyone in a conflict together online, with a trained person to guide the way."
       >
-        <Link href="/session" className="btn btn-primary">Schedule a Session</Link>
-        <Link href="/pricing" className="btn btn-outline">See Pricing</Link>
+        <Link href={SCHEDULE_URL} className="btn btn-primary">Schedule a Session</Link>
       </PageHero>
 
       <Section tone="white">
@@ -89,7 +90,10 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section tone="sand">
-        <SectionHeader eyebrow="In the session" title="What to expect once you join" />
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
+          <SectionHeader eyebrow="The session" title="What to expect" />
+          <YouTubePlayer videoId="7KXM1TbuBqc" />
+        </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
           {sessionMoments.map((moment) => (
             <Card key={moment.title} title={moment.title}>
@@ -134,7 +138,7 @@ export default function HowItWorksPage() {
         title="Ready to talk it out?"
         lead="Schedule a session and bring everyone to the same table."
       >
-        <Link href="/session" className="btn btn-primary">Schedule a Session</Link>
+        <Link href={SCHEDULE_URL} className="btn btn-primary">Schedule a Session</Link>
       </CallToAction>
     </>
   );
