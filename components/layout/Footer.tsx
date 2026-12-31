@@ -49,6 +49,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3">
               {[
                 { label: "About", href: "/about" },
+                { label: "Team", href: "/team" },
                 { label: "FAQ", href: "/faq" },
                 { label: "Articles", href: "/blog" },
                 { label: "Brāv Ones", href: "/brav-ones" },
