@@ -342,5 +342,19 @@ model Article {
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
 
-  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  image  ArticleImage?
+}
+
+/// The picture itself, kept apart from Article so listing articles never loads it.
+/// Replace an image by deleting its row and adding a new one: the id is part of a cached address.
+model ArticleImage {
+  id        String   @id @default(cuid())
+  articleId Int      @unique
+  data      Bytes
+  mimeType  String
+  alt       String
+  createdAt DateTime @default(now())
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
 }

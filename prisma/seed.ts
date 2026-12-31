@@ -2,6 +2,8 @@ import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import { loadEnvConfig } from "@next/env";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 loadEnvConfig(process.cwd());
 
@@ -52,7 +54,7 @@ async function main() {
     create: {
       title:   "Online Mediation: The Future of Conflict Management Is Here",
       slug:    "online-mediation-the-future-of-conflict-resolution",
-      excerpt: "Conflict is universal — but resolution doesn't have to be costly, slow, or intimidating. Online conflict management through Brāv is changing how people manage disputes, one conversation at a time.",
+      excerpt: "Conflict is universal — but managing it doesn't have to be costly, slow, or intimidating. Online conflict management through Brāv is changing how people manage disputes, one conversation at a time.",
       content: `Conflict is a part of life. It exists in our homes, our workplaces, our schools, and our communities. For too long, the only paths were either to endure the tension indefinitely or to escalate — through authorities, legal systems, or confrontation. Both options are costly, emotionally draining, and often make things worse.
 
 That's why Brāv was built.
@@ -108,6 +110,20 @@ That is what Brāv is for.`,
   });
 
   console.log(`✅ Article: "${article.title}"`);
+
+  // ── Upload its picture (an existing one is left alone) ──────────────────
+  await prisma.articleImage.upsert({
+    where:  { articleId: article.id },
+    update: {},
+    create: {
+      articleId: article.id,
+      data:      await readFile(path.join(process.cwd(), "prisma/seed-images/online-mediation.png")),
+      mimeType:  "image/png",
+      alt:       "Illustration of two people talking on a video call, guided by a Brāv One",
+    },
+  });
+
+  console.log("✅ Article image uploaded");
 }
 
 main()

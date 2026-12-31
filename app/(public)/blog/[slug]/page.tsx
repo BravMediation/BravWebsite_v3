@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articleImages } from "@/lib/content/articleImages";
 import { prisma } from "@/lib/prisma";
 import ReactMarkdown from "react-markdown";
 
@@ -45,14 +44,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const article = await prisma.article.findUnique({
     where: { slug },
-    include: { author: { select: { firstName: true, lastName: true } } },
+    include: {
+      author: { select: { firstName: true, lastName: true } },
+      image: { select: { id: true, alt: true } },
+    },
   });
 
   if (!article || article.status !== "PUBLISHED") notFound();
 
   const date = article.publishedAt ? formatDate(article.publishedAt) : formatDate(article.createdAt);
   const author = authorName(article.author);
-  const image = articleImages[slug];
+  const { image } = article;
 
   return (
     <>
@@ -101,7 +103,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section className="bg-brav-sand py-16 px-6">
         <div className="max-w-3xl mx-auto">
           {image && (
-            <Image src={image.src} alt={image.alt} width={1600} height={900} sizes="(min-width: 768px) 48rem, 100vw" className="w-full h-auto" priority />
+            <Image src={`/api/article-images/${image.id}`} alt={image.alt} width={1600} height={900} sizes="(min-width: 768px) 48rem, 100vw" className="w-full h-auto" priority />
           )}
           <div className="bg-white border border-brav-sand-mid p-8 md:p-12">
             <ReactMarkdown

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { articleImages } from "@/lib/content/articleImages";
 import { prisma } from "@/lib/prisma";
 import BlogFilter from "./BlogFilter";
 export const metadata: Metadata = {
@@ -52,7 +51,10 @@ export default async function BlogPage({
       ? prisma.article.findFirst({
           where: { status: "PUBLISHED", author: { username: FEATURED_AUTHOR_USERNAME } },
           orderBy: { publishedAt: "desc" },
-          include: { author: { select: { firstName: true, lastName: true } } },
+          include: {
+            author: { select: { firstName: true, lastName: true } },
+            image: { select: { id: true, alt: true } },
+          },
         })
       : Promise.resolve(null),
     prisma.article.findMany({
@@ -65,7 +67,7 @@ export default async function BlogPage({
     }),
   ]);
 
-  const featuredImage = featured && articleImages[featured.slug];
+  const featuredImage = featured?.image;
   const rest = featured ? articles.filter((a: (typeof articles)[number]) => a.id !== featured.id) : articles;
 
   return (
@@ -108,7 +110,7 @@ export default async function BlogPage({
               <div className="bg-brav-teal md:w-2 w-full h-2 md:h-auto flex-shrink-0" />
               <div className="relative md:w-96 flex-shrink-0 bg-brav-navy flex items-center justify-center min-h-56">
                 {featuredImage ? (
-                  <Image src={featuredImage.src} alt={featuredImage.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" priority />
+                  <Image src={`/api/article-images/${featuredImage.id}`} alt={featuredImage.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" priority />
                 ) : (
                   <div className="flex flex-col items-center gap-3 opacity-30">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5">
