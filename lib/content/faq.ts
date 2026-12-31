@@ -119,13 +119,3 @@ export const faqCategories: FaqCategory[] = [
     ],
   },
 ];
-
-/** Looks up questions by their exact text, so answers are only ever written once. */
-export function pickFaqs(questions: string[]): FaqItem[] {
-  const all = faqCategories.flatMap((c) => c.items);
-  return questions.map((q) => {
-    const item = all.find((i) => i.q === q);
-    if (!item) throw new Error(`FAQ not found: ${q}`);
-    return item;
-  });
-}

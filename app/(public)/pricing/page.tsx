@@ -4,23 +4,14 @@ import CallToAction from "@/components/sections/CallToAction";
 import PageHero from "@/components/sections/PageHero";
 import AccentList from "@/components/ui/AccentList";
 import Card from "@/components/ui/Card";
-import FaqAccordion from "@/components/ui/FaqAccordion";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { pickFaqs } from "@/lib/content/faq";
 import { planFeatures, plans } from "@/lib/content/plans";
 
 export const metadata: Metadata = {
   title: "Pricing | Brāv",
   description: "Compare Personal, Group and Nonprofit plans for online conflict management with Brāv.",
 };
-
-const faqs = pickFaqs([
-  "Are there Brāv packages for groups?",
-  "Does Brāv help bring all parties to a session?",
-  "How long does it take to schedule a Brāv session?",
-  "My conflict wasn't settled. What happens now?",
-]);
 
 export default function PricingPage() {
   return (
@@ -65,14 +56,6 @@ export default function PricingPage() {
           />
           <AccentList items={planFeatures} />
         </div>
-      </Section>
-
-      <Section tone="sand" width="narrow">
-        <SectionHeader eyebrow="Pricing questions" title="Good to know" />
-        <div className="mt-10 mb-8">
-          <FaqAccordion items={faqs} />
-        </div>
-        <Link href="/faq" className="type-link">See all questions <span aria-hidden>→</span></Link>
       </Section>
 
       <CallToAction
