@@ -1,12 +1,13 @@
+import { liveArticles } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 
 const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
 
-/** Serves an article picture from the database. Pictures of unpublished articles stay hidden. */
+/** Serves an article picture from the database. Pictures of drafts and future articles stay hidden. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const image = await prisma.articleImage.findFirst({
-    where: { id, article: { status: "PUBLISHED" } },
+    where: { id, article: liveArticles() },
     select: { data: true, mimeType: true },
   });
   if (!image || !allowedTypes.includes(image.mimeType)) return new Response(null, { status: 404 });

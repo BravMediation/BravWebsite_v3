@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { liveArticles } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 import BlogFilter from "./BlogFilter";
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ function formatDate(date: Date) {
 
 function CategoryBadge({ label }: { label: string }) {
   return (
-    <span className="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal-ink border border-brav-teal/40 bg-brav-teal/8">
+    <span className="self-start inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-brav-teal-ink border border-brav-teal/40 bg-brav-teal/8">
       {label}
     </span>
   );
@@ -46,11 +47,17 @@ export default async function BlogPage({
   const { category } = await searchParams;
 
   const [featured, articles] = await Promise.all([
-    // Most recent published article from the designated author (only when no category filter)
+    // The article marked as featured, or else the newest from the designated author
+    // (only when no category filter)
     !category
       ? prisma.article.findFirst({
-          where: { status: "PUBLISHED", author: { username: FEATURED_AUTHOR_USERNAME } },
-          orderBy: { publishedAt: "desc" },
+          where: {
+            AND: [
+              liveArticles(),
+              { OR: [{ isFeatured: true }, { author: { username: FEATURED_AUTHOR_USERNAME } }] },
+            ],
+          },
+          orderBy: [{ isFeatured: "desc" }, { publishedAt: { sort: "desc", nulls: "last" } }],
           include: {
             author: { select: { firstName: true, lastName: true } },
             image: { select: { id: true, alt: true } },
@@ -59,11 +66,14 @@ export default async function BlogPage({
       : Promise.resolve(null),
     prisma.article.findMany({
       where: {
-        status: "PUBLISHED",
+        ...liveArticles(),
         ...(category ? { category: category as any } : {}),
       },
-      orderBy: { publishedAt: "desc" },
-      include: { author: { select: { firstName: true, lastName: true } } },
+      orderBy: { publishedAt: { sort: "desc", nulls: "last" } },
+      include: {
+        author: { select: { firstName: true, lastName: true } },
+        image: { select: { id: true, alt: true } },
+      },
     }),
   ]);
 
@@ -170,6 +180,16 @@ export default async function BlogPage({
                 <Link key={article.id} href={`/blog/${article.slug}`} className="group">
                   <article className="flex flex-col bg-white border border-brav-sand-mid group-hover:border-brav-teal/40 group-hover:shadow-sm transition-all h-full">
                     <div className="h-1 bg-brav-teal w-0 group-hover:w-full transition-all duration-300" />
+                    {article.image && (
+                      <Image
+                        src={`/api/article-images/${article.image.id}`}
+                        alt={article.image.alt}
+                        width={1600}
+                        height={900}
+                        sizes="(min-width: 1024px) 21rem, (min-width: 640px) 50vw, 100vw"
+                        className="w-full aspect-video object-cover"
+                      />
+                    )}
                     <div className="p-6 flex flex-col gap-3 flex-1">
                       <CategoryBadge label={categoryLabels[article.category]} />
                       <h3 className="text-brav-text font-bold text-base leading-snug group-hover:text-brav-teal-ink transition-colors">

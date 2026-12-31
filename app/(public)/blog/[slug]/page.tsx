@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { liveArticles } from "@/lib/articles";
 import { prisma } from "@/lib/prisma";
 import ReactMarkdown from "react-markdown";
 
@@ -27,8 +28,8 @@ function authorName(author: { firstName: string | null; lastName: string | null 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({
-    where: { slug },
+  const article = await prisma.article.findFirst({
+    where: { slug, ...liveArticles() },
     select: { title: true, excerpt: true },
   });
   if (!article) return { title: "Article Not Found | Brāv" };
@@ -42,15 +43,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const article = await prisma.article.findUnique({
-    where: { slug },
+  const article = await prisma.article.findFirst({
+    where: { slug, ...liveArticles() },
     include: {
       author: { select: { firstName: true, lastName: true } },
       image: { select: { id: true, alt: true } },
     },
   });
 
-  if (!article || article.status !== "PUBLISHED") notFound();
+  if (!article) notFound();
 
   const date = article.publishedAt ? formatDate(article.publishedAt) : formatDate(article.createdAt);
   const author = authorName(article.author);

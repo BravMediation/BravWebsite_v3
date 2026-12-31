@@ -336,6 +336,8 @@ model Article {
   content     String          @db.Text
   category    ArticleCategory @default(CONFLICT_MANAGEMENT)
   status      ArticleStatus   @default(DRAFT)
+  /// Takes the featured spot on the Articles page. If several are set, the newest wins.
+  isFeatured  Boolean         @default(false)
   fileUrl     String?
   authorId    String
   publishedAt DateTime?

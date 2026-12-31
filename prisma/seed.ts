@@ -104,6 +104,7 @@ Conflict doesn't have to mean damage. With the right support, it can mean growth
 That is what Brāv is for.`,
       category:    "CONFLICT_MANAGEMENT",
       status:      "PUBLISHED",
+      isFeatured:  true,
       authorId:    editorial.id,
       publishedAt: new Date("2024-01-15"),
     },
@@ -124,6 +125,48 @@ That is what Brāv is for.`,
   });
 
   console.log("✅ Article image uploaded");
+
+  // ── More articles: text in seed-articles/, picture in seed-images/ ───────
+  const articles = [
+    {
+      slug:        "mediation-counseling-or-brav",
+      title:       "Mediation, Counseling or Brāv: Which Do You Need?",
+      excerpt:     "All three can help when you're stuck. The right one depends on what you need.",
+      category:    "CONFLICT_MANAGEMENT",
+      publishedAt: "2026-11-22",
+      imageAlt:    "Illustration of a person choosing between mediation, counseling and Brāv",
+    },
+    {
+      slug:        "what-makes-a-good-brav-one",
+      title:       "What Makes a Good Brāv One?",
+      excerpt:     "You don't need a law degree or all the answers. You need to be fair, listen well and keep a confidence.",
+      category:    "TRAINING",
+      publishedAt: "2026-12-10",
+      imageAlt:    "Illustration of a Brāv One between two people, with icons for fairness, listening and privacy",
+    },
+  ] as const;
+
+  for (const { imageAlt, publishedAt, ...fields } of articles) {
+    const file = (folder: string, extension: string) =>
+      path.join(process.cwd(), "prisma", folder, `${fields.slug}.${extension}`);
+
+    await prisma.article.upsert({
+      where:  { slug: fields.slug },
+      update: {},
+      create: {
+        ...fields,
+        content:     await readFile(file("seed-articles", "md"), "utf8"),
+        status:      "PUBLISHED",
+        authorId:    editorial.id,
+        publishedAt: new Date(publishedAt),
+        image: {
+          create: { data: await readFile(file("seed-images", "png")), mimeType: "image/png", alt: imageAlt },
+        },
+      },
+    });
+
+    console.log(`✅ Article: "${fields.title}"`);
+  }
 }
 
 main()
