@@ -80,12 +80,6 @@ export default function BravOnePage() {
               >
                 Sign Up
               </Link>
-              <Link
-                href="/about"
-                className="btn btn-outline"
-              >
-                Learn More
-              </Link>
             </div>
           </div>
           <div className="flex justify-center">
