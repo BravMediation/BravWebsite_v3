@@ -179,6 +179,26 @@ body {
   &:hover { border-color: var(--tone-accent); color: var(--tone-accent); }
 }
 
+/* ── Form fields ─────────────────────────────────────────────────────────── */
+@utility field-label {
+  font-size: var(--type-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--tone-heading);
+}
+@utility field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--brav-muted);
+  background: var(--brav-sand);
+  font-size: var(--type-body);
+  color: var(--tone-heading);
+  &::placeholder { color: var(--brav-muted); }
+  &:focus-visible { outline: 2px solid var(--brav-teal-ink); outline-offset: 1px; }
+  &[aria-invalid="true"] { border-color: var(--color-red-700); }
+}
+
 /* ── Icons ───────────────────────────────────────────────────────────────── */
 @utility icon {
   display: block;

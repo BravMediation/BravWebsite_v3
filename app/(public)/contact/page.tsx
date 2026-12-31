@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { contactTopics } from "@/lib/content/contactTopics";
+import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact | Brāv",
@@ -13,8 +15,7 @@ const contactReasons = [
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
     ),
-    label: "General Inquiry",
-    value: "general",
+    label: contactTopics.general,
   },
   {
     icon: (
@@ -25,8 +26,7 @@ const contactReasons = [
         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
     ),
-    label: "Partnerships",
-    value: "partnerships",
+    label: contactTopics.partnerships,
   },
   {
     icon: (
@@ -35,8 +35,7 @@ const contactReasons = [
         <path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" />
       </svg>
     ),
-    label: "Media & Press",
-    value: "media",
+    label: contactTopics.media,
   },
   {
     icon: (
@@ -45,8 +44,7 @@ const contactReasons = [
         <path d="M12 8v4" /><path d="M12 16h.01" />
       </svg>
     ),
-    label: "Support",
-    value: "support",
+    label: contactTopics.support,
   },
 ];
 
@@ -134,67 +132,7 @@ export default function ContactPage() {
           {/* Right — form */}
           <div className="lg:col-span-2">
             <div className="bg-white border border-brav-sand-mid p-8 md:p-10">
-              <p className="text-brav-text font-extrabold text-lg uppercase tracking-wide mb-6">Send a Message</p>
-              <form className="flex flex-col gap-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-brav-text text-xs font-bold uppercase tracking-widest">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your full name"
-                      required
-                      className="border border-brav-sand-mid bg-brav-sand px-4 py-3 text-sm text-brav-text placeholder-brav-muted focus:outline-none focus:border-brav-teal transition-colors"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-brav-text text-xs font-bold uppercase tracking-widest">Email</label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="your@email.com"
-                      required
-                      className="border border-brav-sand-mid bg-brav-sand px-4 py-3 text-sm text-brav-text placeholder-brav-muted focus:outline-none focus:border-brav-teal transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-brav-text text-xs font-bold uppercase tracking-widest">Subject</label>
-                  <select
-                    name="subject"
-                    required
-                    defaultValue=""
-                    className="border border-brav-sand-mid bg-brav-sand px-4 py-3 text-sm text-brav-text focus:outline-none focus:border-brav-teal transition-colors appearance-none"
-                  >
-                    <option value="" disabled>Select a topic</option>
-                    {contactReasons.map(({ label, value }) => (
-                      <option key={value} value={value}>{label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-brav-text text-xs font-bold uppercase tracking-widest">Message</label>
-                  <textarea
-                    name="message"
-                    rows={6}
-                    placeholder="Tell us how we can help..."
-                    required
-                    className="border border-brav-sand-mid bg-brav-sand px-4 py-3 text-sm text-brav-text placeholder-brav-muted focus:outline-none focus:border-brav-teal transition-colors resize-none"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between pt-2">
-                  <p className="text-brav-muted text-xs">We typically respond within 1–2 business days.</p>
-                  <button
-                    type="submit"
-                    className="btn btn-primary flex-shrink-0"
-                  >
-                    Send Message
-                  </button>
-                </div>
-              </form>
+              <ContactForm />
             </div>
           </div>
 

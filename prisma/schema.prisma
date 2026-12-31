@@ -360,3 +360,16 @@ model ArticleImage {
 
   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
 }
+
+/// A message from the contact form. emailedAt stays empty if the email could not be sent.
+model ContactMessage {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  topic     String
+  message   String    @db.Text
+  emailedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
